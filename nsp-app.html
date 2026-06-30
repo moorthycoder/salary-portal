@@ -1,0 +1,2629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>NSP — National Salary Portal</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+<style>
+:root{
+  --blue:#1a4fa3;--blue-light:#e8f0fc;
+  --green:#128c5e;--green-light:#d4f0e3;--green-dark:#0f6e56;
+  --amber:#854f0b;--amber-light:#fef0d0;
+  --red:#a32d2d;--red-light:#fde8e8;
+  --purple:#6c3db5;--purple-light:#ede8fa;--purple-dark:#512d88;
+  --card:#f7f9fc;--border:rgba(0,0,0,0.09);
+  --t1:#111;--t2:#555;--t3:#999;
+  --white:#fff;--r:12px;--rs:8px;--nav:64px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;width:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#b0bdd4;overflow:hidden;}
+#app{width:100%;height:100%;max-width:430px;margin:0 auto;background:var(--white);position:relative;overflow:hidden;box-shadow:0 0 60px rgba(0,0,0,0.28);}
+.sc{display:none;}
+#frame{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--white);overflow:hidden;}
+#frame.in{animation:slideIn .3s cubic-bezier(.4,0,.2,1);}
+@keyframes slideIn{from{transform:translateX(100%)}to{transform:translateX(0)}}
+#frame.out{animation:slideOut .3s cubic-bezier(.4,0,.2,1);}
+@keyframes slideOut{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+.hdr{height:58px;padding:0 14px;display:flex;align-items:center;gap:11px;flex-shrink:0;color:#fff;}
+.hdr-w{background:var(--blue);}
+.hdr-e{background:var(--purple);}
+.hback{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.15);border:none;color:#fff;font-size:20px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;}
+.hback:active{background:rgba(255,255,255,.28);}
+.htitle{font-size:16px;font-weight:600;flex:1;line-height:1.2;}
+.hsub{font-size:11px;opacity:.7;margin-top:1px;}
+.hav{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0;}
+.scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;}
+.scroll::-webkit-scrollbar{display:none;}
+.nav{height:var(--nav);background:var(--white);border-top:0.5px solid var(--border);display:flex;flex-shrink:0;}
+.nb{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:none;border:none;color:var(--t3);font-size:10px;font-weight:500;cursor:pointer;}
+.nb i{font-size:22px;}
+.nb.on-w{color:var(--blue);}
+.nb.on-e{color:var(--purple);}
+.nb-wrap{position:relative;}
+.nb-b{position:absolute;top:-5px;right:-8px;color:#fff;border-radius:99px;font-size:10px;font-weight:700;min-width:17px;height:17px;display:flex;align-items:center;justify-content:center;padding:0 4px;}
+.btn{width:100%;padding:15px;border-radius:var(--r);font-size:15px;font-weight:600;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:opacity .15s,transform .1s;}
+.btn:active{opacity:.82;transform:scale(.98);}
+.btn-blue{background:var(--blue);color:#fff;}
+.btn-out{background:var(--white);color:var(--blue);border:1.5px solid var(--blue);}
+.btn-grn{background:var(--green);color:#fff;}
+.btn-purple{background:var(--purple);color:#fff;}
+.btn-out-purple{background:var(--white);color:var(--purple);border:1.5px solid var(--purple);}
+.pill{font-size:10px;font-weight:700;padding:3px 9px;border-radius:99px;white-space:nowrap;}
+.p-grn{background:var(--green-light);color:var(--green-dark);}
+.p-blue{background:var(--blue-light);color:var(--blue);}
+.p-amb{background:var(--amber-light);color:var(--amber);}
+.p-red{background:var(--red-light);color:var(--red);}
+.p-purple{background:var(--purple-light);color:var(--purple);}
+.fld{margin-bottom:16px;}
+.fld label{display:block;font-size:13px;font-weight:600;color:var(--t1);margin-bottom:6px;}
+.fld input,.fld select{width:100%;padding:13px 14px;border-radius:var(--rs);border:1.5px solid var(--border);font-size:15px;background:var(--white);color:var(--t1);outline:none;-webkit-appearance:none;appearance:none;transition:border-color .15s;}
+.fld select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:40px;}
+.fld input:focus,.fld select:focus{border-color:var(--blue);}
+.fld input.ro{background:var(--card);color:var(--t2);}
+.hint{font-size:12px;color:var(--t3);margin-top:5px;}
+.ib{border-radius:var(--rs);padding:13px 14px;display:flex;gap:10px;align-items:flex-start;}
+.ib i{font-size:20px;flex-shrink:0;margin-top:1px;}
+.ib .t{font-size:13px;font-weight:600;margin-bottom:3px;}
+.ib .d{font-size:12px;line-height:1.5;}
+.ib-blue{background:var(--blue-light);}
+.ib-blue i,.ib-blue .t{color:var(--blue);}
+.ib-blue .d{color:#345a99;}
+.ib-amb{background:var(--amber-light);}
+.ib-amb i,.ib-amb .t{color:var(--amber);}
+.ib-amb .d{color:#7a4a0a;}
+.ib-purple{background:var(--purple-light);}
+.ib-purple i,.ib-purple .t{color:var(--purple);}
+.ib-purple .d{color:#4a2d80;}
+.shdr{padding:14px 16px 20px;flex-shrink:0;}
+.shdr-w{background:var(--blue);}
+.shdr-e{background:var(--purple);}
+.sbrow{display:flex;align-items:center;gap:9px;margin-bottom:14px;}
+.sbtn{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.15);border:none;color:#fff;font-size:19px;display:flex;align-items:center;justify-content:center;cursor:pointer;}
+.sbtn:active{background:rgba(255,255,255,.28);}
+.sbrow span{font-size:13px;color:rgba(255,255,255,.72);}
+.sdots{display:flex;align-items:center;}
+.sd{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;}
+.sd-done{background:rgba(255,255,255,.94);color:var(--blue);}
+.sd-act{background:rgba(255,255,255,.16);color:#fff;border:2px solid rgba(255,255,255,.75);}
+.sd-pend{background:rgba(255,255,255,.07);color:rgba(255,255,255,.28);}
+.sl{flex:1;height:2px;background:rgba(255,255,255,.14);}
+.sl-done{background:rgba(255,255,255,.55);}
+.scap{font-size:12px;color:rgba(255,255,255,.62);margin-top:8px;}
+.sbody{flex:1;overflow-y:auto;padding:24px 20px 100px;}
+.sbody::-webkit-scrollbar{display:none;}
+.stitle{font-size:22px;font-weight:700;margin-bottom:8px;}
+.sdesc{font-size:14px;color:var(--t2);line-height:1.6;margin-bottom:22px;}
+.sfoot{position:absolute;bottom:0;left:0;right:0;padding:14px 20px 28px;background:var(--white);border-top:0.5px solid var(--border);}
+.idbox{background:var(--white);border:2px solid var(--blue);border-radius:var(--rs);padding:14px 16px;display:flex;align-items:center;gap:10px;font-size:18px;letter-spacing:.13em;color:var(--t1);}
+.idbox i{font-size:20px;color:var(--t3);}
+.aarow{display:flex;gap:10px;}
+.aabox{flex:1;padding:13px 6px;border-radius:var(--rs);border:2px solid var(--blue);font-size:22px;text-align:center;font-weight:700;letter-spacing:.15em;outline:none;background:var(--white);color:var(--t1);transition:border-color .15s,box-shadow .15s;}
+.aabox:focus{border-color:#0d47a1;box-shadow:0 0 0 3px rgba(26,79,163,.18);}
+.aabox::placeholder{font-weight:400;font-size:16px;color:var(--t3);letter-spacing:0;}
+.aasep{display:flex;align-items:center;font-size:22px;font-weight:700;color:var(--t3);}
+.rvc{border-radius:var(--rs);border:0.5px solid var(--border);overflow:hidden;margin-bottom:14px;}
+.rvs{font-size:11px;color:var(--t3);text-transform:uppercase;letter-spacing:.06em;padding:9px 14px;background:var(--card);border-bottom:0.5px solid var(--border);}
+.rvr{display:flex;justify-content:space-between;align-items:center;padding:11px 14px;border-bottom:0.5px solid var(--border);}
+.rvr:last-child{border-bottom:none;}
+.rvk{font-size:13px;color:var(--t2);}
+.rvv{font-size:13px;font-weight:600;}
+.hhdr{padding:20px 16px 22px;flex-shrink:0;}
+.hhdr-w{background:var(--blue);}
+.hhdr-e{background:var(--purple);}
+.htop{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;}
+.hlogo{font-size:22px;font-weight:700;color:#fff;line-height:1;}
+.hlogo small{font-size:12px;font-weight:400;opacity:.7;display:block;margin-top:2px;}
+.hicons{display:flex;align-items:center;gap:14px;}
+.hicons i{font-size:22px;color:rgba(255,255,255,.85);cursor:pointer;}
+.hav-sm{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#fff;cursor:pointer;}
+.sbar{background:rgba(255,255,255,.16);border-radius:var(--rs);border:1px solid rgba(255,255,255,.2);padding:11px 14px;display:flex;align-items:center;gap:9px;color:rgba(255,255,255,.62);font-size:14px;}
+.sbar i{font-size:18px;}
+.role-chip{font-size:10px;font-weight:700;padding:3px 9px;border-radius:99px;background:rgba(255,255,255,.22);color:#fff;}
+.catwrap{padding:14px 14px 24px;}
+.catlbl{font-size:11px;color:var(--t3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px;}
+.cati{background:var(--white);border-radius:var(--r);border:0.5px solid var(--border);padding:13px 14px;margin-bottom:9px;display:flex;align-items:center;gap:13px;cursor:pointer;transition:background .12s,transform .1s;}
+.cati:active{background:var(--card);transform:scale(.99);}
+.ciw{width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.ciw i{font-size:22px;}
+.cname{font-size:15px;font-weight:600;color:var(--t1);}
+.csub{font-size:12px;color:var(--t2);margin-top:2px;}
+.cbdg{border-radius:99px;font-size:11px;font-weight:700;min-width:22px;height:22px;display:flex;align-items:center;justify-content:center;padding:0 6px;color:#fff;}
+.ji{background:var(--white);border-bottom:0.5px solid var(--border);padding:14px 16px;display:flex;gap:12px;cursor:pointer;transition:background .12s;}
+.ji:active{background:var(--card);}
+.jav{width:46px;height:46px;border-radius:13px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;}
+.jm{flex:1;min-width:0;}
+.jtop{display:flex;justify-content:space-between;align-items:flex-start;}
+.jco{font-size:14px;font-weight:600;color:var(--t1);}
+.jtime{font-size:11px;color:var(--t3);}
+.jid{font-size:12px;color:var(--t2);margin-top:2px;}
+.jpos{font-size:13px;color:var(--t2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.tbg{flex:1;overflow-y:auto;padding:12px 14px 70px;background:#dce4ed;}
+.tbg::-webkit-scrollbar{display:none;}
+.dchip{text-align:center;margin:6px 0 12px;}
+.dchip span{background:rgba(255,255,255,.65);font-size:11px;color:#555;padding:4px 14px;border-radius:99px;}
+.bub{border-radius:14px;padding:12px 14px;max-width:93%;margin-bottom:10px;}
+.b-r{background:var(--green-light);margin-right:auto;border-top-left-radius:4px;}
+.b-s{background:var(--red-light);margin-left:auto;border-top-right-radius:4px;}
+.btag{display:flex;align-items:baseline;gap:5px;margin-bottom:6px;}
+.btid{font-size:11px;font-weight:700;}
+.b-r .btid{color:var(--green-dark);}
+.b-s .btid{color:var(--red);}
+.bttype{font-size:11px;}
+.b-r .bttype{color:var(--green-dark);}
+.b-s .bttype{color:var(--red);}
+.bital{font-size:13px;line-height:1.45;font-style:italic;}
+.b-r .bital{color:var(--t2);}
+.b-s .bital{color:var(--t2);}
+.bflds{margin-top:8px;}
+.bf{display:flex;gap:6px;font-size:12px;margin-top:5px;}
+.bfl{min-width:72px;}
+.b-r .bfl{color:var(--t3);}
+.b-s .bfl{color:var(--t3);}
+.bfv{font-weight:600;}
+.b-r .bfv{color:var(--t1);}
+.b-s .bfv{color:var(--t1);}
+.btime{font-size:10px;margin-top:8px;display:flex;align-items:center;justify-content:flex-end;gap:4px;}
+.b-r .btime{color:var(--t3);}
+.b-s .btime{color:var(--t3);}
+.coll{background:rgba(255,255,255,.55);border-radius:10px;padding:10px 13px;margin-bottom:10px;display:flex;align-items:center;gap:9px;font-size:12px;color:var(--t2);cursor:pointer;}
+.actbar{background:var(--white);padding:12px 16px 28px;border-top:0.5px solid var(--border);flex-shrink:0;}
+.acthint{font-size:11px;color:var(--t3);text-align:center;margin-bottom:9px;}
+.tpl-grid{display:grid;grid-template-columns:1fr;gap:10px;padding:14px;}
+.tpl-card{border-radius:var(--r);border:0.5px solid var(--border);padding:16px 14px;background:var(--white);display:flex;align-items:center;gap:14px;}
+.tpl-card-left{display:flex;align-items:center;gap:14px;flex:1;min-width:0;}
+.tpl-icon{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.tpl-num{font-size:32px;font-weight:800;line-height:1;opacity:0.25;flex-shrink:0;}
+#chat-msgs{padding-bottom:70px;}
+.chat-bar{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px 14px;border-top:0.5px solid var(--border);background:var(--white);flex-shrink:0;}
+.chat-opt{display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:10px;border:0.5px solid var(--border);background:var(--bg);font-size:12px;font-weight:500;cursor:pointer;transition:background .12s;flex-shrink:0;}
+.chat-opt:active{background:var(--border);}
+.chat-opt .num{font-weight:700;font-size:14px;}
+.tpl-icon i{font-size:20px;}
+.tpl-name{font-size:13px;font-weight:600;color:var(--t1);margin-bottom:3px;line-height:1.3;}
+.tpl-desc{font-size:11px;color:var(--t3);line-height:1.4;}
+.phero{padding:28px 20px 30px;display:flex;flex-direction:column;align-items:center;flex-shrink:0;}
+.phero-w{background:var(--blue);}
+.phero-e{background:var(--purple);}
+.pav{width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700;color:#fff;margin-bottom:12px;position:relative;}
+.pav::after{content:'\eac0';font-family:'tabler-icons';font-size:14px;position:absolute;bottom:0;right:0;width:22px;height:22px;background:rgba(255,255,255,.25);border-radius:50%;display:flex;align-items:center;justify-content:center;line-height:22px;text-align:center;}
+.pname{font-size:18px;font-weight:600;color:#fff;}
+.pid{font-size:13px;color:rgba(255,255,255,.68);margin-top:4px;}
+.pbody{flex:1;overflow-y:auto;padding:16px 16px 80px;}
+.pbody::-webkit-scrollbar{display:none;}
+.pslbl{font-size:11px;color:var(--t3);text-transform:uppercase;letter-spacing:.06em;margin:16px 0 8px;}
+.pc{background:var(--white);border-radius:var(--r);border:0.5px solid var(--border);overflow:hidden;}
+.pr{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:0.5px solid var(--border);cursor:pointer;transition:background .12s;}
+.pr:last-child{border-bottom:none;}
+.pr:active{background:var(--card);}
+.pr i{font-size:20px;flex-shrink:0;}
+.prlbl{flex:1;font-size:14px;color:var(--t1);}
+.prval{font-size:13px;color:var(--t3);}
+#toast{position:absolute;bottom:80px;left:50%;transform:translateX(-50%) translateY(14px);background:#1c1c1e;color:#fff;padding:10px 20px;border-radius:99px;font-size:13px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;z-index:999;}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0);}
+@keyframes spin{to{transform:rotate(360deg);}}
+.inv-card{background:var(--white);border-radius:var(--r);border:0.5px solid var(--border);padding:14px;margin-bottom:9px;}
+.inv-meta{font-size:11px;color:var(--t3);margin-top:8px;}
+.inv-timer{display:flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--blue);background:var(--blue-light);border-radius:99px;padding:4px 10px;white-space:nowrap;flex-shrink:0;}
+.inv-timer-urgent{color:var(--red);background:var(--red-light);}
+.inv-btn{flex:1;padding:10px 0;border-radius:var(--rs);font-size:13px;font-weight:600;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:opacity .15s,transform .1s;}
+.inv-btn:active{opacity:.8;transform:scale(.97);}
+.inv-reject{background:var(--red-light);color:var(--red);}
+.inv-accept{background:var(--green-light);color:var(--green-dark);}
+.inv-new-btn{background:var(--purple);color:#fff;border:none;border-radius:99px;padding:4px 12px;font-size:12px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:4px;transition:opacity .15s;}
+.inv-new-btn:active{opacity:.8;}
+.jcard{border-bottom:0.5px solid var(--border);}
+.jcard-timer{display:flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:var(--t2);background:var(--card);border-radius:99px;padding:3px 8px;white-space:nowrap;flex-shrink:0;}
+.jcard-timer i{font-size:12px;color:var(--t3);}
+.jcard-timer-urgent{color:var(--red);background:var(--red-light);}
+.jcard-timer-urgent i{color:var(--red);}
+.jcard-actions{display:flex;gap:8px;padding:0 16px 12px;}
+.inp-wrap{position:relative;}
+.inp-wrap i.iico{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:18px;color:var(--t3);pointer-events:none;}
+.inp-wrap input{padding-left:44px;}
+.inp-wrap i.ieye{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:18px;color:var(--t3);cursor:pointer;}
+#jgtype-overlay{position:absolute;inset:0;background:rgba(0,0,0,0);pointer-events:none;z-index:800;transition:background .25s;}
+#jgtype-overlay.on{background:rgba(0,0,0,0.45);pointer-events:all;}
+#jgtype-sheet{position:absolute;bottom:0;left:0;right:0;background:var(--white);border-radius:22px 22px 0 0;z-index:801;transform:translateY(100%);transition:transform .3s cubic-bezier(.4,0,.2,1);}
+#jgtype-sheet.on{transform:translateY(0);}
+#invite-overlay{position:absolute;inset:0;background:rgba(0,0,0,0);pointer-events:none;z-index:800;transition:background .25s;}
+#invite-overlay.on{background:rgba(0,0,0,0.45);pointer-events:all;}
+#invite-sheet{position:absolute;bottom:0;left:0;right:0;background:var(--white);border-radius:22px 22px 0 0;z-index:801;transform:translateY(100%);transition:transform .3s cubic-bezier(.4,0,.2,1);max-height:92%;}
+#invite-sheet.on{transform:translateY(0);}
+#tok-overlay{position:absolute;inset:0;background:rgba(0,0,0,0);pointer-events:none;z-index:800;transition:background .25s;}
+#tok-overlay.on{background:rgba(0,0,0,0.45);pointer-events:all;}
+#tok-sheet{position:absolute;bottom:0;left:0;right:0;background:var(--white);border-radius:22px 22px 0 0;z-index:801;transform:translateY(100%);transition:transform .3s cubic-bezier(.4,0,.2,1);max-height:92%;}
+#tok-sheet.on{transform:translateY(0);}
+.is-handle{width:36px;height:4px;border-radius:99px;background:var(--border);margin:12px auto 0;}
+.is-hdr{padding:16px 20px 14px;border-bottom:0.5px solid var(--border);display:flex;align-items:center;gap:12px;}
+.is-hdr-icon{width:40px;height:40px;border-radius:12px;background:var(--purple-light);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.is-hdr-icon i{font-size:20px;color:var(--purple);}
+.is-hdr-title{font-size:16px;font-weight:700;color:var(--t1);}
+.is-hdr-sub{font-size:12px;color:var(--t3);margin-top:2px;}
+.is-close{margin-left:auto;width:32px;height:32px;border-radius:50%;border:none;background:var(--card);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--t2);font-size:16px;}
+.is-body{padding:16px 20px;overflow-y:auto;max-height:60vh;}
+.is-body::-webkit-scrollbar{display:none;}
+.is-token{background:#f0f4ff;border-radius:16px;padding:16px;margin-bottom:16px;border:1.5px solid rgba(108,61,181,.15);}
+.is-token-tag{display:flex;align-items:center;gap:6px;margin-bottom:10px;}
+.is-token-tid{font-size:11px;font-weight:700;color:var(--purple);background:var(--purple-light);padding:2px 8px;border-radius:99px;}
+.is-token-type{font-size:11px;color:var(--t3);}
+.is-token-desc{font-size:13px;color:var(--t2);font-style:italic;line-height:1.4;margin-bottom:12px;}
+.is-token-row{display:flex;gap:6px;font-size:12px;margin-top:6px;}
+.is-token-lbl{min-width:80px;color:var(--t3);}
+.is-token-val{font-weight:600;color:var(--t1);flex:1;}
+.is-fld{margin-bottom:14px;}
+.is-fld label{display:block;font-size:12px;font-weight:600;color:var(--t2);margin-bottom:6px;text-transform:uppercase;letter-spacing:.04em;}
+.is-fld input,.is-fld select{width:100%;padding:11px 14px;border-radius:var(--rs);border:1.5px solid var(--border);font-size:14px;background:var(--white);color:var(--t1);outline:none;-webkit-appearance:none;transition:border-color .15s;}
+.is-fld input:focus,.is-fld select:focus{border-color:var(--purple);}
+.is-fld-row{display:flex;gap:10px;}
+.is-fld-row .is-fld{flex:1;}
+.is-foot{padding:12px 20px 32px;border-top:0.5px solid var(--border);display:flex;gap:10px;}
+#logout-sheet-overlay{position:absolute;inset:0;background:rgba(0,0,0,0);pointer-events:none;z-index:900;transition:background .22s;}
+#logout-sheet-overlay.on{background:rgba(0,0,0,0.38);pointer-events:all;}
+#logout-sheet{position:absolute;bottom:0;left:0;right:0;background:var(--white);border-radius:20px 20px 0 0;padding:0 0 28px;z-index:901;transform:translateY(100%);transition:transform .28s cubic-bezier(.4,0,.2,1);}
+#logout-sheet.on{transform:translateY(0);}
+.ls-handle{width:36px;height:4px;border-radius:99px;background:var(--border);margin:12px auto 18px;}
+.ls-avatar{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;color:#fff;margin:0 auto 10px;}
+.ls-name{font-size:16px;font-weight:700;color:var(--t1);text-align:center;}
+.ls-id{font-size:12px;color:var(--t3);text-align:center;margin-top:4px;margin-bottom:20px;}
+.ls-divider{height:0.5px;background:var(--border);margin:0 20px 16px;}
+.ls-row{display:flex;align-items:center;gap:14px;padding:13px 24px;cursor:pointer;transition:background .12s;}
+.ls-row:active{background:var(--card);}
+.ls-row i{font-size:20px;}
+.ls-row span{font-size:15px;font-weight:500;}
+</style>
+</head>
+<body>
+<div id="app">
+<div id="frame"></div>
+
+<!-- ══════════════════════════════════════
+     SPLASH (template — hidden by default)
+══════════════════════════════════════ -->
+<div id="s-splash" class="sc">
+  <div class="scroll" style="display:flex;flex-direction:column;align-items:center;padding:48px 28px 36px;">
+    <div style="width:82px;height:82px;background:var(--blue);border-radius:22px;display:flex;align-items:center;justify-content:center;margin-bottom:28px;box-shadow:0 8px 28px rgba(26,79,163,.34);">
+      <i class="ti ti-building-bank" style="font-size:44px;color:#fff;"></i>
+    </div>
+    <div style="font-size:28px;font-weight:700;text-align:center;margin-bottom:10px;">National Salary Portal</div>
+    <div style="font-size:15px;color:var(--t2);text-align:center;line-height:1.65;margin-bottom:36px;">The official platform for employment registration, salary tracking, and contract verification.</div>
+    <div style="width:100%;margin-bottom:36px;">
+      <div style="display:flex;gap:14px;padding:14px 0;border-bottom:0.5px solid var(--border);">
+        <div style="width:42px;height:42px;border-radius:12px;background:var(--blue-light);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="ti ti-id" style="font-size:20px;color:var(--blue);"></i></div>
+        <div><div style="font-size:14px;font-weight:600;margin-bottom:3px;">Government verified identity</div><div style="font-size:13px;color:var(--t2);">Linked directly to the UIDAI Aadhaar registry</div></div>
+      </div>
+      <div style="display:flex;gap:14px;padding:14px 0;border-bottom:0.5px solid var(--border);">
+        <div style="width:42px;height:42px;border-radius:12px;background:var(--green-light);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="ti ti-file-check" style="font-size:20px;color:var(--green-dark);"></i></div>
+        <div><div style="font-size:14px;font-weight:600;margin-bottom:3px;">Binding job contracts</div><div style="font-size:13px;color:var(--t2);">Offers and acceptances recorded permanently</div></div>
+      </div>
+      <div style="display:flex;gap:14px;padding:14px 0;border-bottom:0.5px solid var(--border);">
+        <div style="width:42px;height:42px;border-radius:12px;background:var(--amber-light);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="ti ti-coin" style="font-size:20px;color:var(--amber);"></i></div>
+        <div><div style="font-size:14px;font-weight:600;margin-bottom:3px;">Salary tracking</div><div style="font-size:13px;color:var(--t2);">Full payment history and token audit trail</div></div>
+      </div>
+      <div style="display:flex;gap:14px;padding:14px 0;">
+        <div style="width:42px;height:42px;border-radius:12px;background:var(--red-light);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="ti ti-shield-check" style="font-size:20px;color:var(--red);"></i></div>
+        <div><div style="font-size:14px;font-weight:600;margin-bottom:3px;">Worker protection</div><div style="font-size:13px;color:var(--t2);">Dispute resolution and escalation support</div></div>
+      </div>
+    </div>
+    <div style="width:100%;display:flex;flex-direction:column;gap:10px;">
+      <button class="btn btn-blue" onclick="push('s-reg-role-select')">Get started <i class="ti ti-arrow-right"></i></button>
+      <button class="btn btn-out" onclick="push('s-role-select')"><i class="ti ti-login"></i> I already have an account</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     REGISTRATION ROLE SELECT
+══════════════════════════════════════ -->
+<div id="s-reg-role-select" class="sc">
+  <div style="background:var(--blue);padding:52px 28px 40px;display:flex;flex-direction:column;align-items:center;flex-shrink:0;">
+    <div style="width:62px;height:62px;background:rgba(255,255,255,.18);border-radius:18px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;">
+      <i class="ti ti-building-bank" style="font-size:32px;color:#fff;"></i>
+    </div>
+    <div style="font-size:22px;font-weight:700;color:#fff;margin-bottom:6px;">Create your account</div>
+    <div style="font-size:14px;color:rgba(255,255,255,.7);text-align:center;">Register as — who are you?</div>
+  </div>
+  <div style="flex:1;padding:28px 24px 32px;display:flex;flex-direction:column;gap:14px;justify-content:center;">
+    <div onclick="push('s-step1')" style="border-radius:var(--r);border:2px solid var(--blue);padding:20px 18px;display:flex;align-items:center;gap:16px;cursor:pointer;transition:background .12s;" onmousedown="this.style.background='var(--blue-light)'" onmouseup="this.style.background=''" onmouseleave="this.style.background=''">
+      <div style="width:52px;height:52px;border-radius:15px;background:var(--blue-light);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+        <i class="ti ti-hard-hat" style="font-size:26px;color:var(--blue);"></i>
+      </div>
+      <div style="flex:1;">
+        <div style="font-size:17px;font-weight:700;color:var(--blue);margin-bottom:4px;">I'm a Worker</div>
+        <div style="font-size:13px;color:var(--t2);line-height:1.4;">Register with your Aadhaar to find jobs and manage salary</div>
+      </div>
+      <i class="ti ti-chevron-right" style="font-size:20px;color:var(--blue);"></i>
+    </div>
+    <div onclick="openJobgiverTypeSheet()" style="border-radius:var(--r);border:2px solid var(--purple);padding:20px 18px;display:flex;align-items:center;gap:16px;cursor:pointer;transition:background .12s;" onmousedown="this.style.background='var(--purple-light)'" onmouseup="this.style.background=''" onmouseleave="this.style.background=''">
+      <div style="width:52px;height:52px;border-radius:15px;background:var(--purple-light);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+        <i class="ti ti-building" style="font-size:26px;color:var(--purple);"></i>
+      </div>
+      <div style="flex:1;">
+        <div style="font-size:17px;font-weight:700;color:var(--purple);margin-bottom:4px;">I'm a Job Giver</div>
+        <div style="font-size:13px;color:var(--t2);line-height:1.4;">Register with your GSTIN to post jobs and manage workers</div>
+      </div>
+      <i class="ti ti-chevron-right" style="font-size:20px;color:var(--purple);"></i>
+    </div>
+    <div style="text-align:center;margin-top:8px;">
+      <span style="font-size:13px;color:var(--t2);">Already have an account? </span>
+      <span style="font-size:13px;color:var(--blue);font-weight:600;cursor:pointer;" onclick="push('s-role-select')">Sign in</span>
+    </div>
+  </div>
+  <button class="hback" onclick="pop()" style="position:absolute;top:14px;left:14px;"><i class="ti ti-arrow-left"></i></button>
+</div>
+
+<!-- ══════════════════════════════════════
+     ROLE SELECT
+══════════════════════════════════════ -->
+<div id="s-role-select" class="sc">
+  <!-- blue top band -->
+  <div style="background:var(--blue);padding:52px 28px 40px;display:flex;flex-direction:column;align-items:center;flex-shrink:0;">
+    <div style="width:62px;height:62px;background:rgba(255,255,255,.18);border-radius:18px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;">
+      <i class="ti ti-building-bank" style="font-size:32px;color:#fff;"></i>
+    </div>
+    <div style="font-size:22px;font-weight:700;color:#fff;margin-bottom:6px;">Welcome back</div>
+    <div style="font-size:14px;color:rgba(255,255,255,.7);text-align:center;">Sign in as — who are you?</div>
+  </div>
+  <!-- role cards -->
+  <div style="flex:1;padding:28px 24px 32px;display:flex;flex-direction:column;gap:14px;justify-content:center;">
+    <div onclick="push('s-login-worker')" style="border-radius:var(--r);border:2px solid var(--blue);padding:20px 18px;display:flex;align-items:center;gap:16px;cursor:pointer;transition:background .12s;" onmousedown="this.style.background='var(--blue-light)'" onmouseup="this.style.background=''" onmouseleave="this.style.background=''">
+      <div style="width:52px;height:52px;border-radius:15px;background:var(--blue-light);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+        <i class="ti ti-hard-hat" style="font-size:26px;color:var(--blue);"></i>
+      </div>
+      <div style="flex:1;">
+        <div style="font-size:17px;font-weight:700;color:var(--blue);margin-bottom:4px;">Worker</div>
+        <div style="font-size:13px;color:var(--t2);line-height:1.4;">View job offers, accept contracts, track salary and submit work tokens</div>
+      </div>
+      <i class="ti ti-chevron-right" style="font-size:20px;color:var(--blue);"></i>
+    </div>
+    <div onclick="push('s-login-jobgiver')" style="border-radius:var(--r);border:2px solid var(--purple);padding:20px 18px;display:flex;align-items:center;gap:16px;cursor:pointer;transition:background .12s;" onmousedown="this.style.background='var(--purple-light)'" onmouseup="this.style.background=''" onmouseleave="this.style.background=''">
+      <div style="width:52px;height:52px;border-radius:15px;background:var(--purple-light);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+        <i class="ti ti-building" style="font-size:26px;color:var(--purple);"></i>
+      </div>
+      <div style="flex:1;">
+        <div style="font-size:17px;font-weight:700;color:var(--purple);margin-bottom:4px;">Job Giver</div>
+        <div style="font-size:13px;color:var(--t2);line-height:1.4;">Post jobs, issue offer tokens, manage contracts and disburse salaries</div>
+      </div>
+      <i class="ti ti-chevron-right" style="font-size:20px;color:var(--purple);"></i>
+    </div>
+    <div style="text-align:center;margin-top:8px;">
+      <span style="font-size:13px;color:var(--t2);">New to NSP? </span>
+      <span style="font-size:13px;color:var(--blue);font-weight:600;cursor:pointer;" onclick="push('s-reg-role-select')">Register now</span>
+    </div>
+  </div>
+  <button class="hback" onclick="pop()" style="position:absolute;top:14px;left:14px;"><i class="ti ti-arrow-left"></i></button>
+</div>
+
+<!-- ══════════════════════════════════════
+     LOGIN — WORKER
+══════════════════════════════════════ -->
+<div id="s-login-worker" class="sc">
+  <div style="background:var(--blue);padding:48px 28px 32px;display:flex;flex-direction:column;align-items:center;flex-shrink:0;">
+    <div style="width:54px;height:54px;background:rgba(255,255,255,.18);border-radius:16px;display:flex;align-items:center;justify-content:center;margin-bottom:14px;">
+      <i class="ti ti-hard-hat" style="font-size:28px;color:#fff;"></i>
+    </div>
+    <div style="font-size:20px;font-weight:700;color:#fff;margin-bottom:4px;">Worker Sign In</div>
+    <div style="font-size:13px;color:rgba(255,255,255,.7);">Enter your 16-digit Employee Number</div>
+  </div>
+  <div class="scroll" style="padding:24px 24px 32px;">
+    <div class="fld">
+      <label>Employee Number</label>
+      <div class="inp-wrap">
+        <i class="ti ti-id iico"></i>
+        <input id="w-eid" type="text" inputmode="numeric" maxlength="19" placeholder="XXXX-XXXX-XXXX-XXXX" value="5272-1195-2398-8181" oninput="formatEIDInput(this)">
+      </div>
+    </div>
+    <div class="fld">
+      <label>PIN</label>
+      <div class="inp-wrap">
+        <i class="ti ti-lock iico"></i>
+        <input id="wpwd" type="password" placeholder="Enter your PIN" value="123456">
+        <i class="ti ti-eye ieye" onclick="togglePwd('wpwd',this)"></i>
+      </div>
+    </div>
+    <div style="text-align:right;margin-top:-8px;margin-bottom:20px;">
+      <span style="font-size:13px;color:var(--blue);font-weight:500;cursor:pointer;" onclick="toast('PIN reset link sent via SMS')">Forgot PIN?</span>
+    </div>
+    <button id="wbtn" class="btn btn-blue" onclick="doLogin('worker')"><i class="ti ti-login" style="font-size:18px;"></i> Sign in as Worker</button>
+    <div style="margin-top:24px;" class="ib ib-blue">
+      <i class="ti ti-shield-lock"></i>
+      <div><div class="t">Secured login</div><div class="d">Your login is protected with government-grade encryption (UIDAI standards). NSP will never ask for your PIN over phone or email.</div></div>
+    </div>
+  </div>
+  <button class="hback" title="Back to Home" onclick="resetTo('s-splash')" style="position:absolute;top:14px;left:14px;"><i class="ti ti-x"></i></button>
+</div>
+
+<!-- ══════════════════════════════════════
+     LOGIN — EMPLOYER
+══════════════════════════════════════ -->
+<div id="s-login-jobgiver" class="sc">
+  <div style="background:var(--purple);padding:48px 28px 32px;display:flex;flex-direction:column;align-items:center;flex-shrink:0;">
+    <div style="width:54px;height:54px;background:rgba(255,255,255,.18);border-radius:16px;display:flex;align-items:center;justify-content:center;margin-bottom:14px;">
+      <i class="ti ti-building" style="font-size:28px;color:#fff;"></i>
+    </div>
+    <div style="font-size:20px;font-weight:700;color:#fff;margin-bottom:4px;">Job Giver Sign In</div>
+    <div style="font-size:13px;color:rgba(255,255,255,.7);">Enter your Commercial Registration number</div>
+  </div>
+  <div class="scroll" style="padding:24px 24px 32px;">
+    <div class="fld">
+      <label>GSTIN / Job Giver ID</label>
+      <div class="inp-wrap">
+        <i class="ti ti-building iico"></i>
+        <input type="text" placeholder="e.g. GSTIN-33AABCM1234F1Z5" value="GSTIN-33AABCM1234F1Z5">
+      </div>
+    </div>
+    <div class="fld">
+      <label>Admin PIN</label>
+      <div class="inp-wrap">
+        <i class="ti ti-lock iico"></i>
+        <input id="epwd" type="password" placeholder="Enter admin PIN" value="654321">
+        <i class="ti ti-eye ieye" onclick="togglePwd('epwd',this)" style="color:var(--t3);"></i>
+      </div>
+    </div>
+    <div style="text-align:right;margin-top:-8px;margin-bottom:20px;">
+      <span style="font-size:13px;color:var(--purple);font-weight:500;cursor:pointer;" onclick="toast('Reset link sent to registered email')">Forgot PIN?</span>
+    </div>
+    <button id="ebtn" class="btn btn-purple" onclick="doLogin('jobgiver')"><i class="ti ti-login" style="font-size:18px;"></i> Sign in as Job Giver</button>
+    <div style="margin-top:24px;" class="ib ib-purple">
+      <i class="ti ti-shield-lock"></i>
+      <div><div class="t">Job Giver portal</div><div class="d">Access is restricted to verified GSTIN holders registered with MCA. All token actions are permanently logged.</div></div>
+    </div>
+  </div>
+  <button class="hback" title="Back to Home" onclick="resetTo('s-splash')" style="position:absolute;top:14px;left:14px;"><i class="ti ti-x"></i></button>
+</div>
+
+<!-- ══════════════════════════════════════
+     ONBOARDING STEP 1
+══════════════════════════════════════ -->
+<div id="s-step1" class="sc">
+  <div class="shdr shdr-w">
+    <div class="sbrow"><button class="sbtn" onclick="pop()"><i class="ti ti-arrow-left"></i></button><span>Back</span></div>
+    <div class="sdots"><div class="sd sd-act">1</div><div class="sl"></div><div class="sd sd-pend">2</div><div class="sl"></div><div class="sd sd-pend">3</div></div>
+    <div class="scap">Step 1 of 3 — Identity Verification</div>
+  </div>
+  <div class="sbody">
+    <div class="stitle">Enter your Aadhaar</div>
+    <div class="sdesc">Your 12-digit Aadhaar identification number as issued by the government.</div>
+    <div class="fld">
+      <label>Aadhaar Number</label>
+      <div class="aarow">
+        <input class="aabox" type="text" maxlength="4" inputmode="numeric" pattern="[0-9]*" placeholder="1234" autofocus oninput="return aadhaarInp(this,0)" onkeydown="return aadhaarKD(this,event)">
+        <span class="aasep">—</span>
+        <input class="aabox" type="text" maxlength="4" inputmode="numeric" pattern="[0-9]*" placeholder="5678" oninput="return aadhaarInp(this,1)" onkeydown="return aadhaarKD(this,event)">
+        <span class="aasep">—</span>
+        <input class="aabox" type="text" maxlength="4" inputmode="numeric" pattern="[0-9]*" placeholder="9012" oninput="return aadhaarInp(this,2)" onkeydown="return aadhaarKD(this,event)">
+      </div>
+      <input type="hidden" id="aadhaar-full" value="">
+      <div class="hint">Enter all 12 digits of your Aadhaar number.</div>
+    </div>
+    <div class="ib ib-blue" style="margin-top:8px;">
+      <i class="ti ti-shield-lock"></i>
+      <div><div class="t">Secure Government Verification</div><div class="d">Your ID is verified against the UIDAI Aadhaar registry. This information is encrypted and forms part of the permanent employment record.</div></div>
+    </div>
+  </div>
+  <div class="sfoot"><button class="btn btn-blue" onclick="push('s-step2')">Continue <i class="ti ti-arrow-right"></i></button></div>
+</div>
+
+<!-- STEP 2 -->
+<div id="s-step2" class="sc">
+  <div class="shdr shdr-w">
+    <div class="sbrow"><button class="sbtn" onclick="pop()"><i class="ti ti-arrow-left"></i></button><span>Back</span></div>
+    <div class="sdots"><div class="sd sd-done"><i class="ti ti-check" style="font-size:13px;"></i></div><div class="sl sl-done"></div><div class="sd sd-act">2</div><div class="sl"></div><div class="sd sd-pend">3</div></div>
+    <div class="scap">Step 2 of 3 — Personal Details</div>
+  </div>
+  <div class="sbody">
+    <div class="stitle">Your details</div>
+    <div class="sdesc">Pre-filled from the civil registry. Verify they are correct, then add your mobile number.</div>
+    <div class="fld"><label>Full name</label><div class="inp-wrap"><i class="ti ti-user iico"></i><input class="ro" type="text" value="Ramesh Kumar" readonly style="padding-left:44px;"></div></div>
+    <div class="fld"><label>Date of birth</label><div class="inp-wrap"><i class="ti ti-calendar iico"></i><input class="ro" type="text" value="12 / 07 / 1988" readonly style="padding-left:44px;"></div></div>
+    <div class="fld"><label>Nationality</label><div class="inp-wrap"><i class="ti ti-flag iico"></i><input class="ro" type="text" value="Indian" readonly style="padding-left:44px;"></div></div>
+    <div class="fld"><label>Mobile number</label><div class="inp-wrap"><i class="ti ti-device-mobile iico"></i><input type="tel" value="+91 98400 12345" style="padding-left:44px;"></div></div>
+    <div class="fld"><label>Preferred language</label><div class="inp-wrap"><i class="ti ti-language iico"></i><select style="padding-left:44px;"><option>English</option><option>অসমীয়া (Assamese)</option><option>বাংলা (Bengali)</option><option>बड़ो (Bodo)</option><option>डोगरी (Dogri)</option><option>ગુજરાતી (Gujarati)</option><option>हिन्दी (Hindi)</option><option>ಕನ್ನಡ (Kannada)</option><option>कॉशुर (Kashmiri)</option><option>कोंकणी (Konkani)</option><option>मैथिली (Maithili)</option><option>മലയാളം (Malayalam)</option><option>মৈতৈলোন্ (Manipuri)</option><option>मराठी (Marathi)</option><option>नेपाली (Nepali)</option><option>ଓଡ଼ିଆ (Odia)</option><option>ਪੰਜਾਬੀ (Punjabi)</option><option>संस्कृतम् (Sanskrit)</option><option>ᱥᱟᱱᱛᱟᱲᱤ (Santali)</option><option>सिन्धी (Sindhi)</option><option>தமிழ் (Tamil)</option><option>తెలుగు (Telugu)</option><option>اردو (Urdu)</option></select></div></div>
+    <div class="ib ib-amb" style="margin-top:4px;"><i class="ti ti-info-circle"></i><div><div class="t">Registry data is read-only</div><div class="d">Name, date of birth, and nationality are pulled from the UIDAI Aadhaar registry and cannot be edited here.</div></div></div>
+  </div>
+  <div class="sfoot"><button class="btn btn-blue" onclick="push('s-step3')">Continue <i class="ti ti-arrow-right"></i></button></div>
+</div>
+
+<!-- STEP 3 -->
+<div id="s-step3" class="sc">
+  <div class="shdr shdr-w">
+    <div class="sbrow"><button class="sbtn" onclick="pop()"><i class="ti ti-arrow-left"></i></button><span>Back</span></div>
+    <div class="sdots"><div class="sd sd-done"><i class="ti ti-check" style="font-size:13px;"></i></div><div class="sl sl-done"></div><div class="sd sd-done"><i class="ti ti-check" style="font-size:13px;"></i></div><div class="sl sl-done"></div><div class="sd sd-act">3</div></div>
+    <div class="scap">Step 3 of 3 — Review & Confirm</div>
+  </div>
+  <div class="sbody">
+    <div class="stitle">Review your registration</div>
+    <div class="sdesc">Check all details before submitting. This creates your permanent NSP employment record.</div>
+    <div class="rvc">
+      <div class="rvs">Identity</div>
+      <div class="rvr"><span class="rvk" style="display:flex;align-items:center;gap:7px;"><i class="ti ti-id" style="color:var(--blue);font-size:15px;"></i>Aadhaar</span><span class="rvv">1234 5678 ••••</span></div>
+      <div class="rvr"><span class="rvk" style="display:flex;align-items:center;gap:7px;"><i class="ti ti-user" style="color:var(--blue);font-size:15px;"></i>Full name</span><span class="rvv">Ramesh Kumar</span></div>
+      <div class="rvr"><span class="rvk" style="display:flex;align-items:center;gap:7px;"><i class="ti ti-calendar" style="color:var(--blue);font-size:15px;"></i>Date of birth</span><span class="rvv">12 Jul 1988</span></div>
+      <div class="rvr"><span class="rvk" style="display:flex;align-items:center;gap:7px;"><i class="ti ti-flag" style="color:var(--blue);font-size:15px;"></i>Nationality</span><span class="rvv">Indian</span></div>
+    </div>
+    <div class="rvc">
+      <div class="rvs">Contact</div>
+      <div class="rvr"><span class="rvk" style="display:flex;align-items:center;gap:7px;"><i class="ti ti-device-mobile" style="color:var(--blue);font-size:15px;"></i>Mobile</span><span class="rvv">+91 98400 12345</span></div>
+      <div class="rvr"><span class="rvk" style="display:flex;align-items:center;gap:7px;"><i class="ti ti-language" style="color:var(--blue);font-size:15px;"></i>Language</span><span class="rvv">English</span></div>
+    </div>
+    <div style="display:flex;align-items:flex-start;gap:10px;margin-top:4px;">
+      <div style="width:20px;height:20px;border:2px solid var(--blue);border-radius:5px;flex-shrink:0;display:flex;align-items:center;justify-content:center;margin-top:1px;"><i class="ti ti-check" style="font-size:13px;color:var(--blue);"></i></div>
+      <div style="font-size:13px;color:var(--t2);line-height:1.55;">I confirm the above information is accurate and consent to it being recorded on the national employment register (EPFO).</div>
+    </div>
+  </div>
+  <div class="sfoot"><button class="btn btn-blue" onclick="completeWorkerReg()"><i class="ti ti-shield-check"></i> Submit registration</button></div>
+</div>
+
+<!-- SUCCESS -->
+<div id="s-success" class="sc" style="position:relative;">
+  <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 28px;text-align:center;">
+    <div style="width:80px;height:80px;border-radius:50%;background:var(--green-light);display:flex;align-items:center;justify-content:center;margin-bottom:20px;">
+      <i class="ti ti-shield-check" style="font-size:42px;color:var(--green-dark);"></i>
+    </div>
+  </div>
+  <div style="position:absolute;inset:0;background:rgba(0,0,0,0.38);z-index:800;"></div>
+  <div style="position:absolute;bottom:0;left:0;right:0;background:var(--white);border-radius:22px 22px 0 0;z-index:801;padding:0 28px 36px;">
+    <div style="width:36px;height:4px;border-radius:99px;background:var(--border);margin:12px auto 24px;"></div>
+    <div style="display:flex;flex-direction:column;align-items:center;">
+      <div style="font-size:22px;font-weight:700;margin-bottom:6px;">Congratulations!</div>
+      <div style="font-size:14px;color:var(--t2);text-align:center;line-height:1.55;margin-bottom:20px;">Your identity has been verified and your NSP employment record has been created.</div>
+      <div style="background:var(--blue-light);border-radius:var(--r);padding:16px 24px;width:100%;margin-bottom:24px;text-align:center;">
+        <div style="font-size:11px;color:var(--blue);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;">Your employee ID</div>
+        <div style="font-size:28px;font-weight:700;color:var(--blue);letter-spacing:.03em;" id="eid-val"></div>
+      </div>
+      <button class="btn btn-blue" onclick="resetTo('s-login-worker')"><i class="ti ti-login"></i> Sign in to continue</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     I-STEP 1 — INDIVIDUAL JOBGIVER REGISTRATION
+══════════════════════════════════════ -->
+<div id="s-istep1" class="sc">
+  <div class="shdr shdr-e">
+    <div class="sbrow"><button class="sbtn" onclick="pop()"><i class="ti ti-arrow-left"></i></button><span>Back</span></div>
+    <div class="sdots"><div class="sd sd-act">1</div><div class="sl"></div><div class="sd sd-pend">2</div><div class="sl"></div><div class="sd sd-pend">3</div></div>
+    <div class="scap">Step 1 of 3 — Identity Verification</div>
+  </div>
+  <div class="sbody">
+    <div class="stitle">Enter your Aadhaar</div>
+    <div class="sdesc">Your 12-digit Aadhaar identification number as issued by the government.</div>
+    <div class="fld">
+      <label>Aadhaar Number</label>
+      <div class="aarow">
+        <input class="aabox" type="text" maxlength="4" inputmode="numeric" pattern="[0-9]*" placeholder="1234" autofocus oninput="return aadhaarInp(this,0)" onkeydown="return aadhaarKD(this,event)">
+        <span class="aasep">—</span>
+        <input class="aabox" type="text" maxlength="4" inputmode="numeric" pattern="[0-9]*" placeholder="5678" oninput="return aadhaarInp(this,1)" onkeydown="return aadhaarKD(this,event)">
+        <span class="aasep">—</span>
+        <input class="aabox" type="text" maxlength="4" inputmode="numeric" pattern="[0-9]*" placeholder="9012" oninput="return aadhaarInp(this,2)" onkeydown="return aadhaarKD(this,event)">
+      </div>
+      <input type="hidden" id="aadhaar-full" value="">
+      <div class="hint">Enter all 12 digits of your Aadhaar number.</div>
+    </div>
+    <div class="ib ib-purple" style="margin-top:8px;">
+      <i class="ti ti-shield-lock"></i>
+      <div><div class="t">Secure Government Verification</div><div class="d">Your ID is verified against the UIDAI Aadhaar registry. This information is encrypted and forms part of the permanent Job Giver record.</div></div>
+    </div>
+  </div>
+  <div class="sfoot"><button class="btn btn-purple" onclick="push('s-istep2')">Continue <i class="ti ti-arrow-right"></i></button></div>
+</div>
+
+<!-- I-STEP 2 -->
+<div id="s-istep2" class="sc">
+  <div class="shdr shdr-e">
+    <div class="sbrow"><button class="sbtn" onclick="pop()"><i class="ti ti-arrow-left"></i></button><span>Back</span></div>
+    <div class="sdots"><div class="sd sd-done"><i class="ti ti-check" style="font-size:13px;"></i></div><div class="sl sl-done"></div><div class="sd sd-act">2</div><div class="sl"></div><div class="sd sd-pend">3</div></div>
+    <div class="scap">Step 2 of 3 — Personal Details</div>
+  </div>
+  <div class="sbody">
+    <div class="stitle">Your details</div>
+    <div class="sdesc">Pre-filled from the civil registry. Verify they are correct, then add your mobile number.</div>
+    <div class="fld"><label>Full name</label><div class="inp-wrap"><i class="ti ti-user iico"></i><input class="ro" type="text" value="S. Murugappan" readonly style="padding-left:44px;"></div></div>
+    <div class="fld"><label>Date of birth</label><div class="inp-wrap"><i class="ti ti-calendar iico"></i><input class="ro" type="text" value="05 / 03 / 1982" readonly style="padding-left:44px;"></div></div>
+    <div class="fld"><label>Nationality</label><div class="inp-wrap"><i class="ti ti-flag iico"></i><input class="ro" type="text" value="Indian" readonly style="padding-left:44px;"></div></div>
+    <div class="fld"><label>Mobile number</label><div class="inp-wrap"><i class="ti ti-device-mobile iico"></i><input type="tel" value="+91 98765 43210" style="padding-left:44px;"></div></div>
+    <div class="fld"><label>Preferred language</label><div class="inp-wrap"><i class="ti ti-language iico"></i><select style="padding-left:44px;"><option>English</option><option>অসমীয়া (Assamese)</option><option>বাংলা (Bengali)</option><option>बड़ो (Bodo)</option><option>डोगरी (Dogri)</option><option>ગુજરાતી (Gujarati)</option><option>हिन्दी (Hindi)</option><option>ಕನ್ನಡ (Kannada)</option><option>कॉशुर (Kashmiri)</option><option>कोंकणी (Konkani)</option><option>मैथिली (Maithili)</option><option>മലയാളം (Malayalam)</option><option>মৈতৈলোন্ (Manipuri)</option><option>मराठी (Marathi)</option><option>नेपाली (Nepali)</option><option>ଓଡ଼ିଆ (Odia)</option><option>ਪੰਜਾਬੀ (Punjabi)</option><option>संस्कृतम् (Sanskrit)</option><option>ᱥᱟᱱᱛᱟᱲᱤ (Santali)</option><option>सिन्धी (Sindhi)</option><option>தமிழ் (Tamil)</option><option>తెలుగు (Telugu)</option><option>اردو (Urdu)</option></select></div></div>
+    <div class="ib ib-amb" style="margin-top:4px;"><i class="ti ti-info-circle"></i><div><div class="t">Registry data is read-only</div><div class="d">Name, date of birth, and nationality are pulled from the UIDAI Aadhaar registry and cannot be edited here.</div></div></div>
+  </div>
+  <div class="sfoot"><button class="btn btn-purple" onclick="push('s-istep3')">Continue <i class="ti ti-arrow-right"></i></button></div>
+</div>
+
+<!-- I-STEP 3 -->
+<div id="s-istep3" class="sc">
+  <div class="shdr shdr-e">
+    <div class="sbrow"><button class="sbtn" onclick="pop()"><i class="ti ti-arrow-left"></i></button><span>Back</span></div>
+    <div class="sdots"><div class="sd sd-done"><i class="ti ti-check" style="font-size:13px;"></i></div><div class="sl sl-done"></div><div class="sd sd-done"><i class="ti ti-check" style="font-size:13px;"></i></div><div class="sl sl-done"></div><div class="sd sd-act">3</div></div>
+    <div class="scap">Step 3 of 3 — Review & Confirm</div>
+  </div>
+  <div class="sbody">
+    <div class="stitle">Review your registration</div>
+    <div class="sdesc">Check all details before submitting. This creates your permanent NSP Job Giver record.</div>
+    <div class="rvc">
+      <div class="rvs">Identity</div>
+      <div class="rvr"><span class="rvk" style="display:flex;align-items:center;gap:7px;"><i class="ti ti-id" style="color:var(--purple);font-size:15px;"></i>Aadhaar</span><span class="rvv">1234 5678 ••••</span></div>
+      <div class="rvr"><span class="rvk" style="display:flex;align-items:center;gap:7px;"><i class="ti ti-user" style="color:var(--purple);font-size:15px;"></i>Full name</span><span class="rvv">S. Murugappan</span></div>
+      <div class="rvr"><span class="rvk" style="display:flex;align-items:center;gap:7px;"><i class="ti ti-calendar" style="color:var(--purple);font-size:15px;"></i>Date of birth</span><span class="rvv">05 Mar 1982</span></div>
+      <div class="rvr"><span class="rvk" style="display:flex;align-items:center;gap:7px;"><i class="ti ti-flag" style="color:var(--purple);font-size:15px;"></i>Nationality</span><span class="rvv">Indian</span></div>
+    </div>
+    <div class="rvc">
+      <div class="rvs">Contact</div>
+      <div class="rvr"><span class="rvk" style="display:flex;align-items:center;gap:7px;"><i class="ti ti-device-mobile" style="color:var(--purple);font-size:15px;"></i>Mobile</span><span class="rvv">+91 98765 43210</span></div>
+      <div class="rvr"><span class="rvk" style="display:flex;align-items:center;gap:7px;"><i class="ti ti-language" style="color:var(--purple);font-size:15px;"></i>Language</span><span class="rvv">English</span></div>
+    </div>
+    <div style="display:flex;align-items:flex-start;gap:10px;margin-top:4px;">
+      <div style="width:20px;height:20px;border:2px solid var(--purple);border-radius:5px;flex-shrink:0;display:flex;align-items:center;justify-content:center;margin-top:1px;"><i class="ti ti-check" style="font-size:13px;color:var(--purple);"></i></div>
+      <div style="font-size:13px;color:var(--t2);line-height:1.55;">I confirm the above information is accurate and consent to it being recorded on the national Job Giver register (MCA/EPFO).</div>
+    </div>
+  </div>
+  <div class="sfoot"><button class="btn btn-purple" onclick="completeIndividualJobgiverReg()"><i class="ti ti-shield-check"></i> Submit registration</button></div>
+</div>
+
+<!-- I-SUCCESS -->
+<div id="s-iesuccess" class="sc" style="position:relative;">
+  <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 28px;text-align:center;">
+    <div style="width:80px;height:80px;border-radius:50%;background:var(--green-light);display:flex;align-items:center;justify-content:center;margin-bottom:20px;">
+      <i class="ti ti-building-check" style="font-size:42px;color:var(--green-dark);"></i>
+    </div>
+  </div>
+  <div style="position:absolute;inset:0;background:rgba(0,0,0,0.38);z-index:800;"></div>
+  <div style="position:absolute;bottom:0;left:0;right:0;background:var(--white);border-radius:22px 22px 0 0;z-index:801;padding:0 28px 36px;">
+    <div style="width:36px;height:4px;border-radius:99px;background:var(--border);margin:12px auto 24px;"></div>
+    <div style="display:flex;flex-direction:column;align-items:center;">
+      <div style="font-size:22px;font-weight:700;margin-bottom:6px;">Congratulations!</div>
+      <div style="font-size:14px;color:var(--t2);text-align:center;line-height:1.55;margin-bottom:20px;">Your identity has been verified and your NSP Job Giver record has been created.</div>
+      <div style="background:var(--purple-light);border-radius:var(--r);padding:16px 24px;width:100%;margin-bottom:24px;text-align:center;">
+        <div style="font-size:11px;color:var(--purple);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;">Your Job Giver ID</div>
+        <div style="font-size:24px;font-weight:700;color:var(--purple);letter-spacing:.02em;word-break:break-all;" id="jgid-val"></div>
+      </div>
+      <button class="btn btn-purple" onclick="resetTo('s-login-jobgiver')"><i class="ti ti-login"></i> Sign in to continue</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     E-STEP 1 — COMPANY REGISTRATION
+══════════════════════════════════════ -->
+<div id="s-estep1" class="sc">
+  <div class="shdr shdr-e">
+    <div class="sbrow"><button class="sbtn" onclick="pop()"><i class="ti ti-arrow-left"></i></button><span>Back</span></div>
+    <div class="sdots"><div class="sd sd-act">1</div><div class="sl"></div><div class="sd sd-pend">2</div><div class="sl"></div><div class="sd sd-pend">3</div></div>
+    <div class="scap">Step 1 of 3 — Job Giver Verification</div>
+  </div>
+  <div class="sbody">
+    <div class="stitle">Enter your GSTIN</div>
+    <div class="sdesc">Your 15-digit GST Identification Number as registered with the Ministry of Corporate Affairs (MCA).</div>
+    <div class="fld">
+      <label>GSTIN</label>
+      <div class="inp-wrap">
+        <i class="ti ti-building iico"></i>
+        <input type="text" id="e-gstin" placeholder="e.g. 33AABCM1234F1Z5" value="33AABCM1234F1Z5" style="padding-left:44px;text-transform:uppercase;">
+      </div>
+      <div class="hint">Format: 15 alphanumeric characters (your GSTIN).</div>
+    </div>
+    <div class="fld">
+      <label>Job Giver / Business Name</label>
+      <div class="inp-wrap">
+        <i class="ti ti-building-bank iico"></i>
+        <input type="text" id="e-cname" placeholder="e.g. Murugappan Construction Co." value="Murugappan Construction Co." style="padding-left:44px;">
+      </div>
+    </div>
+    <div class="ib ib-purple" style="margin-top:8px;">
+      <i class="ti ti-shield-lock"></i>
+      <div><div class="t">Secure Government Verification</div><div class="d">Your GSTIN is verified against the MCA and GST registries. This information is encrypted and forms part of the permanent Job Giver record.</div></div>
+    </div>
+  </div>
+  <div class="sfoot"><button class="btn btn-purple" onclick="push('s-estep2')">Continue <i class="ti ti-arrow-right"></i></button></div>
+</div>
+
+<!-- E-STEP 2 -->
+<div id="s-estep2" class="sc">
+  <div class="shdr shdr-e">
+    <div class="sbrow"><button class="sbtn" onclick="pop()"><i class="ti ti-arrow-left"></i></button><span>Back</span></div>
+    <div class="sdots"><div class="sd sd-done"><i class="ti ti-check" style="font-size:13px;"></i></div><div class="sl sl-done"></div><div class="sd sd-act">2</div><div class="sl"></div><div class="sd sd-pend">3</div></div>
+    <div class="scap">Step 2 of 3 — Job Giver Details</div>
+  </div>
+  <div class="sbody">
+    <div class="stitle">Job Giver details</div>
+    <div class="sdesc">Pre-filled from the MCA registry. Verify they are correct, then add your contact information.</div>
+    <div class="fld"><label>Registered Job Giver name</label><div class="inp-wrap"><i class="ti ti-building-bank iico"></i><input class="ro" type="text" value="Murugappan Construction Co." readonly style="padding-left:44px;"></div></div>
+    <div class="fld"><label>GSTIN</label><div class="inp-wrap"><i class="ti ti-certificate iico"></i><input class="ro" type="text" value="33AABCM1234F1Z5" readonly style="padding-left:44px;"></div></div>
+    <div class="fld"><label>Registered address</label><div class="inp-wrap"><i class="ti ti-map-pin iico"></i><input class="ro" type="text" value="No. 42, Industrial Estate, Ambattur, Chennai — 600058" readonly style="padding-left:44px;"></div></div>
+    <div class="fld"><label>Contact phone</label><div class="inp-wrap"><i class="ti ti-device-mobile iico"></i><input type="tel" value="+91 44 2587 6300" style="padding-left:44px;"></div></div>
+    <div class="fld"><label>Contact email</label><div class="inp-wrap"><i class="ti ti-mail iico"></i><input type="email" value="admin@murugappanconst.com" style="padding-left:44px;"></div></div>
+    <div class="fld"><label>Admin name</label><div class="inp-wrap"><i class="ti ti-user iico"></i><input type="text" value="M. Murugappan" style="padding-left:44px;"></div></div>
+    <div class="ib ib-amb" style="margin-top:4px;"><i class="ti ti-info-circle"></i><div><div class="t">Registry data is read-only</div><div class="d">Job Giver name, GSTIN, and registered address are pulled from the MCA registry and cannot be edited here.</div></div></div>
+  </div>
+  <div class="sfoot"><button class="btn btn-purple" onclick="push('s-estep3')">Continue <i class="ti ti-arrow-right"></i></button></div>
+</div>
+
+<!-- E-STEP 3 -->
+<div id="s-estep3" class="sc">
+  <div class="shdr shdr-e">
+    <div class="sbrow"><button class="sbtn" onclick="pop()"><i class="ti ti-arrow-left"></i></button><span>Back</span></div>
+    <div class="sdots"><div class="sd sd-done"><i class="ti ti-check" style="font-size:13px;"></i></div><div class="sl sl-done"></div><div class="sd sd-done"><i class="ti ti-check" style="font-size:13px;"></i></div><div class="sl sl-done"></div><div class="sd sd-act">3</div></div>
+    <div class="scap">Step 3 of 3 — Review & Confirm</div>
+  </div>
+  <div class="sbody">
+    <div class="stitle">Review your registration</div>
+    <div class="sdesc">Check all details before submitting. This creates your permanent NSP Job Giver record.</div>
+    <div class="rvc">
+      <div class="rvs">Job Giver Identity</div>
+      <div class="rvr"><span class="rvk" style="display:flex;align-items:center;gap:7px;"><i class="ti ti-certificate" style="color:var(--purple);font-size:15px;"></i>GSTIN</span><span class="rvv">33AABCM•••••••</span></div>
+      <div class="rvr"><span class="rvk" style="display:flex;align-items:center;gap:7px;"><i class="ti ti-building-bank" style="color:var(--purple);font-size:15px;"></i>Job Giver name</span><span class="rvv">Murugappan Construction Co.</span></div>
+      <div class="rvr"><span class="rvk" style="display:flex;align-items:center;gap:7px;"><i class="ti ti-map-pin" style="color:var(--purple);font-size:15px;"></i>Address</span><span class="rvv">Ambattur, Chennai</span></div>
+    </div>
+    <div class="rvc">
+      <div class="rvs">Contact</div>
+      <div class="rvr"><span class="rvk" style="display:flex;align-items:center;gap:7px;"><i class="ti ti-device-mobile" style="color:var(--purple);font-size:15px;"></i>Phone</span><span class="rvv">+91 44 2587 6300</span></div>
+      <div class="rvr"><span class="rvk" style="display:flex;align-items:center;gap:7px;"><i class="ti ti-mail" style="color:var(--purple);font-size:15px;"></i>Email</span><span class="rvv">admin@murugappanconst.com</span></div>
+      <div class="rvr"><span class="rvk" style="display:flex;align-items:center;gap:7px;"><i class="ti ti-user" style="color:var(--purple);font-size:15px;"></i>Admin</span><span class="rvv">M. Murugappan</span></div>
+    </div>
+    <div style="display:flex;align-items:flex-start;gap:10px;margin-top:4px;">
+      <div style="width:20px;height:20px;border:2px solid var(--purple);border-radius:5px;flex-shrink:0;display:flex;align-items:center;justify-content:center;margin-top:1px;"><i class="ti ti-check" style="font-size:13px;color:var(--purple);"></i></div>
+      <div style="font-size:13px;color:var(--t2);line-height:1.55;">I confirm the above information is accurate and consent to it being recorded on the national Job Giver register (MCA/EPFO).</div>
+    </div>
+  </div>
+  <div class="sfoot"><button class="btn btn-purple" onclick="completeEmployerReg()"><i class="ti ti-shield-check"></i> Submit registration</button></div>
+</div>
+
+<!-- E-SUCCESS -->
+<div id="s-esuccess" class="sc" style="position:relative;">
+  <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 28px;text-align:center;">
+    <div style="width:80px;height:80px;border-radius:50%;background:var(--green-light);display:flex;align-items:center;justify-content:center;margin-bottom:20px;">
+      <i class="ti ti-building-check" style="font-size:42px;color:var(--green-dark);"></i>
+    </div>
+  </div>
+  <div style="position:absolute;inset:0;background:rgba(0,0,0,0.38);z-index:800;"></div>
+  <div style="position:absolute;bottom:0;left:0;right:0;background:var(--white);border-radius:22px 22px 0 0;z-index:801;padding:0 28px 36px;">
+    <div style="width:36px;height:4px;border-radius:99px;background:var(--border);margin:12px auto 24px;"></div>
+    <div style="display:flex;flex-direction:column;align-items:center;">
+      <div style="font-size:22px;font-weight:700;margin-bottom:6px;">Congratulations!</div>
+      <div style="font-size:14px;color:var(--t2);text-align:center;line-height:1.55;margin-bottom:20px;">Your GSTIN has been verified and your NSP Job Giver record has been created.</div>
+      <div style="background:var(--purple-light);border-radius:var(--r);padding:16px 24px;width:100%;margin-bottom:24px;text-align:center;">
+        <div style="font-size:11px;color:var(--purple);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;">GSTIN</div>
+        <div style="font-size:24px;font-weight:700;color:var(--purple);letter-spacing:.02em;word-break:break-all;" id="eid-val"></div>
+      </div>
+      <button class="btn btn-purple" onclick="resetTo('s-login-jobgiver')"><i class="ti ti-login"></i> Sign in to continue</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     HOME — WORKER
+══════════════════════════════════════ -->
+<div id="s-home-worker" class="sc">
+  <div class="hhdr hhdr-w">
+    <div class="htop">
+      <div class="hlogo" onclick="resetTo('s-splash')" style="cursor:pointer;"><i class="ti ti-building-bank" style="font-size:18px;margin-right:6px;"></i> NSP <small>National Salary Portal</small></div>
+      <div class="hicons">
+        <i class="ti ti-bell" onclick="toast('No new notifications')"></i>
+        <div class="hav-sm" onclick="openLogoutSheet('worker')" title="Account">R</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
+      <span class="role-chip"><i class="ti ti-hard-hat" style="font-size:11px;"></i> Worker</span>
+      <span style="font-size:13px;color:rgba(255,255,255,.75);">Ramesh Kumar</span>
+    </div>
+    <div class="sbar"><i class="ti ti-search"></i> Search jobs, companies, tokens…</div>
+  </div>
+  <div class="scroll">
+    <!-- ACTIVE INVITES — WORKER -->
+    <div class="catwrap" style="padding-bottom:4px;">
+      <div class="catlbl" style="display:flex;align-items:center;justify-content:space-between;">
+        <span>Active Invites</span>
+        <span class="pill p-blue">2 pending</span>
+      </div>
+      <!-- Invite card 1 -->
+      <div class="inv-card">
+        <div style="display:flex;align-items:center;gap:11px;margin-bottom:10px;">
+          <div class="jav" style="width:40px;height:40px;background:var(--purple-light);color:var(--purple);font-size:14px;border-radius:11px;flex-shrink:0;">A</div>
+          <div style="flex:1;min-width:0;">
+            <div style="font-size:14px;font-weight:600;color:var(--t1);">Murugappan Construction Co.</div>
+            <div style="font-size:12px;color:var(--t2);margin-top:1px;">Senior Electrician · ₹ 42,000/mo</div>
+          </div>
+          <div class="inv-timer">
+            <i class="ti ti-clock" style="font-size:13px;"></i>
+            <span class="jt-count" data-secs="171130">47:32:10</span>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="inv-btn inv-reject" onclick="dismissInvite(this,'w')"><i class="ti ti-x"></i> Reject</button>
+          <button class="inv-btn inv-accept" onclick="dismissInvite(this,'w')"><i class="ti ti-check"></i> Accept</button>
+        </div>
+      </div>
+      <!-- Invite card 2 -->
+      <div class="inv-card">
+        <div style="display:flex;align-items:center;gap:11px;margin-bottom:10px;">
+          <div class="jav" style="width:40px;height:40px;background:#eaf3de;color:#3b6d11;font-size:14px;border-radius:11px;flex-shrink:0;">R</div>
+          <div style="flex:1;min-width:0;">
+            <div style="font-size:14px;font-weight:600;color:var(--t1);">Tamil Nadu Roads Ltd.</div>
+            <div style="font-size:12px;color:var(--t2);margin-top:1px;">Site Supervisor · ₹ 55,000/mo</div>
+          </div>
+          <div class="inv-timer inv-timer-urgent">
+            <i class="ti ti-clock" style="font-size:13px;"></i>
+            <span class="jt-count" data-secs="8095">02:14:55</span>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="inv-btn inv-reject" onclick="dismissInvite(this,'w')"><i class="ti ti-x"></i> Reject</button>
+          <button class="inv-btn inv-accept" onclick="dismissInvite(this,'w')"><i class="ti ti-check"></i> Accept</button>
+        </div>
+      </div>
+    </div>
+    <!-- JOB CATEGORIES — WORKER -->
+    <div class="catwrap">
+      <div class="catlbl">My Jobs</div>
+      <div class="cati" onclick="push('s-jobs-worker')">
+        <div class="ciw" style="background:var(--blue-light);"><i class="ti ti-briefcase" style="color:var(--blue);"></i></div>
+        <div style="flex:1;"><div class="cname">All Jobs</div><div class="csub">7 jobs</div></div>
+        <i class="ti ti-chevron-right" style="color:var(--t3);font-size:18px;"></i>
+      </div>
+      <div class="cati" onclick="push('s-jobs-worker')">
+        <div class="ciw" style="background:var(--green-light);"><i class="ti ti-circle-filled" style="color:var(--green);font-size:18px;"></i></div>
+        <div style="flex:1;"><div class="cname">Active</div><div class="csub">3 jobs · 2 need action</div></div>
+        <div class="cbdg" style="background:var(--blue);">2</div>
+        <i class="ti ti-chevron-right" style="color:var(--t3);font-size:18px;margin-left:8px;"></i>
+      </div>
+      <div class="cati" onclick="push('s-jobs-worker')">
+        <div class="ciw" style="background:var(--blue-light);"><i class="ti ti-trending-up" style="color:var(--blue);"></i></div>
+        <div style="flex:1;"><div class="cname">Progressing</div><div class="csub">1 job · 1 needs action</div></div>
+        <div class="cbdg" style="background:var(--blue);">1</div>
+        <i class="ti ti-chevron-right" style="color:var(--t3);font-size:18px;margin-left:8px;"></i>
+      </div>
+      <div class="cati" onclick="toast('No completed jobs')">
+        <div class="ciw" style="background:#eaf3de;"><i class="ti ti-circle-check" style="color:#3b6d11;"></i></div>
+        <div style="flex:1;"><div class="cname">Completed</div><div class="csub">1 job</div></div>
+        <i class="ti ti-chevron-right" style="color:var(--t3);font-size:18px;"></i>
+      </div>
+      <div class="cati" onclick="toast('No cancelled jobs')">
+        <div class="ciw" style="background:var(--red-light);"><i class="ti ti-ban" style="color:var(--red);"></i></div>
+        <div style="flex:1;"><div class="cname">Cancelled</div><div class="csub">1 job</div></div>
+        <i class="ti ti-chevron-right" style="color:var(--t3);font-size:18px;"></i>
+      </div>
+      <div class="cati" onclick="toast('1 job escalated — contact support')">
+        <div class="ciw" style="background:var(--amber-light);"><i class="ti ti-alarm" style="color:var(--amber);"></i></div>
+        <div style="flex:1;"><div class="cname">Escalated</div><div class="csub">1 job</div></div>
+        <i class="ti ti-chevron-right" style="color:var(--t3);font-size:18px;"></i>
+      </div>
+    </div>
+  </div>
+  <div class="nav">
+    <button class="nb on-w" onclick="tabTo('s-home-worker');renderHome()"><div class="nb-wrap"><i class="ti ti-briefcase"></i></div>Jobs</button>
+    <button class="nb" onclick="tabTo('s-tokens')"><i class="ti ti-diamonds"></i>Token</button>
+    <button class="nb" onclick="tabTo('s-profile-worker')"><i class="ti ti-user"></i>Profile</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     JOBS — WORKER
+══════════════════════════════════════ -->
+<div id="s-jobs-worker" class="sc">
+  <div class="hdr hdr-w">
+    <button class="hback" onclick="pop()"><i class="ti ti-arrow-left"></i></button>
+    <div style="flex:1;"><div class="htitle">Active Jobs</div><div class="hsub">3 jobs</div></div>
+  </div>
+  <div class="scroll">
+    <!-- Job card 1 — In Progress -->
+    <div class="jcard">
+      <div class="ji" style="border-bottom:none;padding-bottom:6px;" onclick="openThread('JOB-2025-0081')">
+        <div class="jav" style="background:var(--blue-light);color:var(--blue);">A</div>
+        <div class="jm">
+          <div class="jtop"><div class="jco">Murugappan Construction Co.</div><div class="jcard-timer"><i class="ti ti-clock"></i><span class="jt-count" data-secs="169930">47:12:10</span></div></div>
+          <div class="jid">JOB-2025-0081 · EMP-7832</div>
+          <div style="display:flex;align-items:center;gap:8px;margin-top:5px;"><div class="jpos" style="flex:1;">Senior Electrician · ₹ 42,000/mo</div><span class="pill p-grn">In Progress</span></div>
+        </div>
+      </div>
+    </div>
+    <!-- Job card 2 — Active -->
+    <div class="jcard">
+      <div class="ji" style="border-bottom:none;padding-bottom:6px;" onclick="openThread('JOB-2025-0074')">
+        <div class="jav" style="background:#eaf3de;color:#3b6d11;">R</div>
+        <div class="jm">
+          <div class="jtop"><div class="jco">Tamil Nadu Roads Ltd.</div><div class="jcard-timer"><i class="ti ti-clock"></i><span class="jt-count" data-secs="7495">02:04:55</span></div></div>
+          <div class="jid">JOB-2025-0074 · EMP-7832</div>
+          <div style="display:flex;align-items:center;gap:8px;margin-top:5px;"><div class="jpos" style="flex:1;">Site Supervisor · ₹ 55,000/mo</div><span class="pill p-blue">Active</span></div>
+        </div>
+      </div>
+    </div>
+    <!-- Job card 3 — Escalated -->
+    <div class="jcard">
+      <div class="ji" style="border-bottom:none;padding-bottom:6px;" onclick="openThread('JOB-2025-0069')">
+        <div class="jav" style="background:var(--amber-light);color:var(--amber);">L</div>
+        <div class="jm">
+          <div class="jtop"><div class="jco">L&T Infrastructure</div><div class="jcard-timer jcard-timer-urgent"><i class="ti ti-clock"></i><span class="jt-count" data-secs="139480">38:44:40</span></div></div>
+          <div class="jid">JOB-2025-0069 · EMP-7832</div>
+          <div style="display:flex;align-items:center;gap:8px;margin-top:5px;"><div class="jpos" style="flex:1;">Lead Electrician · ₹ 48,500/mo</div><span class="pill p-amb">Escalated</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     PROFILE — WORKER
+══════════════════════════════════════ -->
+<div id="s-profile-worker" class="sc">
+  <div class="phero phero-w">
+    <div class="pav" onclick="openLogoutSheet('worker')" style="cursor:pointer;" title="Account options">R</div>
+    <div class="pname">Ramesh Kumar</div>
+    <div class="pid" id="profile-eid"></div>
+    <div style="display:flex;gap:8px;margin-top:10px;"><span class="pill p-grn">Verified</span><span class="pill p-blue">Worker</span></div>
+  </div>
+  <div class="pbody">
+    <div class="pslbl" style="margin-top:0;">Account</div>
+    <div class="pc">
+      <div class="pr" style="cursor:default;"><i class="ti ti-id-badge" style="color:var(--blue);"></i><span class="prlbl">Aadhaar</span><span class="prval">1234 5678 ••••</span></div>
+      <div class="pr" style="cursor:default;"><i class="ti ti-device-mobile" style="color:var(--blue);"></i><span class="prlbl">Mobile</span><span class="prval">+91 984 ••• ••••</span></div>
+      <div class="pr" style="cursor:default;"><i class="ti ti-gift" style="color:var(--blue);"></i><span class="prlbl">Date of birth</span><span class="prval">12 Jul 1988</span></div>
+    </div>
+    <div class="pslbl">Employment</div>
+    <div class="pc">
+      <div class="pr" onclick="tabTo('s-home-worker');renderHome()"><i class="ti ti-briefcase" style="color:var(--blue);"></i><span class="prlbl">My jobs</span><span class="prval">7 total</span><i class="ti ti-chevron-right" style="color:var(--t3);font-size:15px;"></i></div>
+      <div class="pr" onclick="tabTo('s-tokens')"><i class="ti ti-diamonds" style="color:var(--blue);"></i><span class="prlbl">Token reference</span><i class="ti ti-chevron-right" style="color:var(--t3);font-size:15px;"></i></div>
+      <div class="pr" onclick="toast('Salary history')"><i class="ti ti-coin" style="color:var(--blue);"></i><span class="prlbl">Salary history</span><i class="ti ti-chevron-right" style="color:var(--t3);font-size:15px;"></i></div>
+    </div>
+    <div class="pslbl">Settings</div>
+    <div class="pc">
+      <div class="pr" onclick="toast('Notifications')"><i class="ti ti-bell" style="color:var(--blue);"></i><span class="prlbl">Notifications</span><i class="ti ti-chevron-right" style="color:var(--t3);font-size:15px;"></i></div>
+      <div class="pr" onclick="toast('Language')"><i class="ti ti-language" style="color:var(--blue);"></i><span class="prlbl">Language</span><span class="prval">English</span><i class="ti ti-chevron-right" style="color:var(--t3);font-size:15px;"></i></div>
+      <div class="pr" onclick="signOut()"><i class="ti ti-logout" style="color:var(--red);"></i><span class="prlbl" style="color:var(--red);">Sign out</span></div>
+    </div>
+  </div>
+  <div class="nav">
+    <button class="nb on-w" onclick="tabTo('s-home-worker');renderHome()"><div class="nb-wrap"><i class="ti ti-briefcase"></i></div>Jobs</button>
+    <button class="nb" onclick="tabTo('s-tokens')"><i class="ti ti-diamonds"></i>Token</button>
+    <button class="nb" onclick="tabTo('s-profile-worker')"><i class="ti ti-user"></i>Profile</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     HOME — EMPLOYER
+══════════════════════════════════════ -->
+<div id="s-home-jobgiver" class="sc">
+  <div class="hhdr hhdr-e">
+    <div class="htop">
+      <div class="hlogo" onclick="resetTo('s-splash')" style="cursor:pointer;"><i class="ti ti-building-bank" style="font-size:18px;margin-right:6px;"></i> NSP <small>National Salary Portal</small></div>
+      <div class="hicons">
+        <i class="ti ti-bell" onclick="toast('No new notifications')"></i>
+        <div class="hav-sm" onclick="openLogoutSheet('jobgiver')" title="Account">M</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
+      <span class="role-chip"><i class="ti ti-building" style="font-size:11px;"></i> Job Giver</span>
+      <span style="font-size:13px;color:rgba(255,255,255,.75);">Murugappan Construction Co.</span>
+    </div>
+    <div class="sbar"><i class="ti ti-search"></i> Search workers, jobs, tokens…</div>
+  </div>
+  <div class="scroll">
+    <!-- ACTIVE INVITES — EMPLOYER -->
+    <div class="catwrap" style="padding-bottom:4px;">
+      <div class="catlbl" style="display:flex;align-items:center;justify-content:space-between;">
+        <span>Active Invites</span>
+        <button class="inv-new-btn" onclick="openInviteSheet()"><i class="ti ti-plus"></i> Invite</button>
+      </div>
+      <!-- Invite card 1 -->
+      <div class="inv-card">
+        <div style="display:flex;align-items:center;gap:11px;">
+          <div class="jav" style="width:40px;height:40px;background:var(--blue-light);color:var(--blue);font-size:14px;border-radius:11px;flex-shrink:0;">S</div>
+          <div style="flex:1;min-width:0;">
+            <div style="font-size:14px;font-weight:600;color:var(--t1);">Suresh Babu</div>
+            <div style="font-size:12px;color:var(--t2);margin-top:1px;">Pipe Fitter · ₹ 30,000/mo · JOB-2025-0088</div>
+          </div>
+          <div class="inv-timer" style="color:var(--purple);background:var(--purple-light);">
+            <i class="ti ti-clock" style="font-size:13px;"></i>
+            <span class="jt-count" data-secs="83682">23:14:42</span>
+          </div>
+        </div>
+        <div class="inv-meta">Sent 26 Jun · Awaiting worker response</div>
+      </div>
+      <!-- Invite card 2 -->
+      <div class="inv-card">
+        <div style="display:flex;align-items:center;gap:11px;">
+          <div class="jav" style="width:40px;height:40px;background:var(--amber-light);color:var(--amber);font-size:14px;border-radius:11px;flex-shrink:0;">V</div>
+          <div style="flex:1;min-width:0;">
+            <div style="font-size:14px;font-weight:600;color:var(--t1);">Venkatesh Rajan</div>
+            <div style="font-size:12px;color:var(--t2);margin-top:1px;">Welder · ₹ 37,500/mo · JOB-2025-0085</div>
+          </div>
+          <div class="inv-timer inv-timer-urgent">
+            <i class="ti ti-clock" style="font-size:13px;"></i>
+            <span class="jt-count" data-secs="7083">01:58:03</span>
+          </div>
+        </div>
+        <div class="inv-meta">Sent 25 Jun · Expires soon</div>
+      </div>
+      <!-- Invite card 3 -->
+      <div class="inv-card">
+        <div style="display:flex;align-items:center;gap:11px;">
+          <div class="jav" style="width:40px;height:40px;background:var(--green-light);color:var(--green-dark);font-size:14px;border-radius:11px;flex-shrink:0;">P</div>
+          <div style="flex:1;min-width:0;">
+            <div style="font-size:14px;font-weight:600;color:var(--t1);">Pradeep Nair</div>
+            <div style="font-size:12px;color:var(--t2);margin-top:1px;">Electrician · ₹ 40,000/mo · JOB-2025-0083</div>
+          </div>
+          <div class="inv-timer" style="color:var(--purple);background:var(--purple-light);">
+            <i class="ti ti-clock" style="font-size:13px;"></i>
+            <span class="jt-count" data-secs="139520">38:45:20</span>
+          </div>
+        </div>
+        <div class="inv-meta">Sent 27 Jun · Awaiting worker response</div>
+      </div>
+    </div>
+    <!-- JOB CATEGORIES — EMPLOYER -->
+    <div class="catwrap">
+      <div class="catlbl">Posted Jobs</div>
+      <div class="cati" onclick="push('s-jobs-jobgiver')">
+        <div class="ciw" style="background:var(--purple-light);"><i class="ti ti-briefcase" style="color:var(--purple);"></i></div>
+        <div style="flex:1;"><div class="cname">All Jobs</div><div class="csub">12 jobs</div></div>
+        <i class="ti ti-chevron-right" style="color:var(--t3);font-size:18px;"></i>
+      </div>
+      <div class="cati" onclick="push('s-jobs-jobgiver')">
+        <div class="ciw" style="background:var(--green-light);"><i class="ti ti-circle-filled" style="color:var(--green);font-size:18px;"></i></div>
+        <div style="flex:1;"><div class="cname">Active</div><div class="csub">8 jobs · 2 need action</div></div>
+        <div class="cbdg" style="background:var(--purple);">2</div>
+        <i class="ti ti-chevron-right" style="color:var(--t3);font-size:18px;margin-left:8px;"></i>
+      </div>
+      <div class="cati" onclick="push('s-jobs-jobgiver')">
+        <div class="ciw" style="background:var(--purple-light);"><i class="ti ti-trending-up" style="color:var(--purple);"></i></div>
+        <div style="flex:1;"><div class="cname">Progressing</div><div class="csub">3 jobs · 3 need action</div></div>
+        <div class="cbdg" style="background:var(--purple);">3</div>
+        <i class="ti ti-chevron-right" style="color:var(--t3);font-size:18px;margin-left:8px;"></i>
+      </div>
+      <div class="cati" onclick="toast('Completed contracts')">
+        <div class="ciw" style="background:#eaf3de;"><i class="ti ti-circle-check" style="color:#3b6d11;"></i></div>
+        <div style="flex:1;"><div class="cname">Completed</div><div class="csub">34 contracts closed</div></div>
+        <i class="ti ti-chevron-right" style="color:var(--t3);font-size:18px;"></i>
+      </div>
+      <div class="cati" onclick="toast('No cancelled jobs')">
+        <div class="ciw" style="background:var(--red-light);"><i class="ti ti-ban" style="color:var(--red);"></i></div>
+        <div style="flex:1;"><div class="cname">Cancelled</div><div class="csub">2 jobs</div></div>
+        <i class="ti ti-chevron-right" style="color:var(--t3);font-size:18px;"></i>
+      </div>
+      <div class="cati" onclick="toast('Escalated jobs — contact support')">
+        <div class="ciw" style="background:var(--amber-light);"><i class="ti ti-alarm" style="color:var(--amber);"></i></div>
+        <div style="flex:1;"><div class="cname">Escalated</div><div class="csub">1 job</div></div>
+        <i class="ti ti-chevron-right" style="color:var(--t3);font-size:18px;"></i>
+      </div>
+    </div>
+  </div>
+  <div class="nav">
+    <button class="nb on-e" onclick="tabTo('s-home-jobgiver');renderHome()"><div class="nb-wrap"><i class="ti ti-briefcase"></i></div>Jobs</button>
+    <button class="nb" onclick="tabTo('s-tokens')"><i class="ti ti-diamonds"></i>Token</button>
+    <button class="nb" onclick="tabTo('s-profile-jobgiver')"><i class="ti ti-building"></i>Profile</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     JOBS — EMPLOYER
+══════════════════════════════════════ -->
+<div id="s-jobs-jobgiver" class="sc">
+  <div class="hdr hdr-e">
+    <button class="hback" onclick="pop()"><i class="ti ti-arrow-left"></i></button>
+    <div style="flex:1;"><div class="htitle">Posted Jobs</div><div class="hsub">12 jobs</div></div>
+    <button onclick="toast('New job posting')" style="background:rgba(255,255,255,.2);border:none;color:#fff;border-radius:var(--rs);padding:7px 12px;font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:5px;"><i class="ti ti-plus"></i> Post</button>
+  </div>
+  <div class="scroll">
+    <!-- Job card 1 -->
+    <div class="jcard">
+      <div class="ji" style="border-bottom:none;" onclick="openThread('JOB-2025-0081')">
+        <div class="jav" style="background:var(--purple-light);color:var(--purple);">R</div>
+        <div class="jm">
+          <div class="jtop"><div class="jco">Ramesh Kumar</div><div class="jcard-timer"><i class="ti ti-clock"></i><span class="jt-count" data-secs="169930">47:12:10</span></div></div>
+          <div class="jid">JOB-2025-0081 · EMP-7832</div>
+          <div style="display:flex;align-items:center;gap:8px;margin-top:5px;"><div class="jpos" style="flex:1;">Senior Electrician · ₹ 42,000/mo</div><span class="pill p-grn">In Progress</span></div>
+        </div>
+      </div>
+    </div>
+    <!-- Job card 2 -->
+    <div class="jcard">
+      <div class="ji" style="border-bottom:none;" onclick="openThread('JOB-2025-0079')">
+        <div class="jav" style="background:var(--blue-light);color:var(--blue);">K</div>
+        <div class="jm">
+          <div class="jtop"><div class="jco">Karthik Selvam</div><div class="jcard-timer"><i class="ti ti-clock"></i><span class="jt-count" data-secs="82800">23:00:00</span></div></div>
+          <div class="jid">JOB-2025-0079 · EMP-6140</div>
+          <div style="display:flex;align-items:center;gap:8px;margin-top:5px;"><div class="jpos" style="flex:1;">Foreman · ₹ 36,000/mo</div><span class="pill p-blue">Active</span></div>
+        </div>
+      </div>
+    </div>
+    <!-- Job card 3 -->
+    <div class="jcard">
+      <div class="ji" style="border-bottom:none;" onclick="openThread('JOB-2025-0075')">
+        <div class="jav" style="background:var(--amber-light);color:var(--amber);">F</div>
+        <div class="jm">
+          <div class="jtop"><div class="jco">Dinesh Pillai</div><div class="jcard-timer jcard-timer-urgent"><i class="ti ti-clock"></i><span class="jt-count" data-secs="7380">02:03:00</span></div></div>
+          <div class="jid">JOB-2025-0075 · EMP-5219</div>
+          <div style="display:flex;align-items:center;gap:8px;margin-top:5px;"><div class="jpos" style="flex:1;">Plumber · ₹ 32,000/mo</div><span class="pill p-amb">Pending</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     PROFILE — EMPLOYER
+══════════════════════════════════════ -->
+<div id="s-profile-jobgiver" class="sc">
+  <div class="phero phero-e">
+    <div class="pav" onclick="openLogoutSheet('jobgiver')" style="cursor:pointer;">M</div>
+    <div class="pname">Murugappan Construction Co.</div>
+    <div class="pid">GSTIN-33AABCM1234F1Z5</div>
+    <div style="display:flex;gap:8px;margin-top:10px;"><span class="pill p-grn">Verified</span><span class="pill p-purple">Job Giver</span></div>
+  </div>
+  <div class="pbody">
+    <div class="pslbl" style="margin-top:0;">Job Giver</div>
+    <div class="pc">
+      <div class="pr" style="cursor:default;"><i class="ti ti-building" style="color:var(--purple);"></i><span class="prlbl">Job Giver name</span><span class="prval">Murugappan Construction</span></div>
+      <div class="pr" style="cursor:default;"><i class="ti ti-certificate" style="color:var(--purple);"></i><span class="prlbl">GSTIN</span><span class="prval">GSTIN-33AABC•••••</span></div>
+      <div class="pr" onclick="toast('Edit contact')"><i class="ti ti-device-mobile" style="color:var(--purple);"></i><span class="prlbl">Contact</span><span class="prval">+91 44 ••• ••••</span><i class="ti ti-chevron-right" style="color:var(--t3);font-size:15px;"></i></div>
+    </div>
+    <div class="pslbl">Job Management</div>
+    <div class="pc">
+      <div class="pr" onclick="push('s-jobs-jobgiver')"><i class="ti ti-briefcase" style="color:var(--purple);"></i><span class="prlbl">All posted jobs</span><span class="prval">12 total</span><i class="ti ti-chevron-right" style="color:var(--t3);font-size:15px;"></i></div>
+      <div class="pr" onclick="tabTo('s-tokens')"><i class="ti ti-diamonds" style="color:var(--purple);"></i><span class="prlbl">Token reference</span><i class="ti ti-chevron-right" style="color:var(--t3);font-size:15px;"></i></div>
+      <div class="pr" onclick="toast('Worker roster')"><i class="ti ti-users" style="color:var(--purple);"></i><span class="prlbl">Worker roster</span><span class="prval">8 active</span><i class="ti ti-chevron-right" style="color:var(--t3);font-size:15px;"></i></div>
+      <div class="pr" onclick="toast('Salary disbursements')"><i class="ti ti-coin" style="color:var(--purple);"></i><span class="prlbl">Salary disbursements</span><i class="ti ti-chevron-right" style="color:var(--t3);font-size:15px;"></i></div>
+    </div>
+    <div class="pslbl">Settings</div>
+    <div class="pc">
+      <div class="pr" onclick="toast('Notifications')"><i class="ti ti-bell" style="color:var(--purple);"></i><span class="prlbl">Notifications</span><i class="ti ti-chevron-right" style="color:var(--t3);font-size:15px;"></i></div>
+      <div class="pr" onclick="toast('Admin users')"><i class="ti ti-shield-lock" style="color:var(--purple);"></i><span class="prlbl">Admin users</span><span class="prval">3 admins</span><i class="ti ti-chevron-right" style="color:var(--t3);font-size:15px;"></i></div>
+      <div class="pr" onclick="signOut()"><i class="ti ti-logout" style="color:var(--red);"></i><span class="prlbl" style="color:var(--red);">Sign out</span></div>
+    </div>
+  </div>
+  <div class="nav">
+    <button class="nb on-e" onclick="tabTo('s-home-jobgiver');renderHome()"><div class="nb-wrap"><i class="ti ti-briefcase"></i></div>Jobs</button>
+    <button class="nb" onclick="tabTo('s-tokens')"><i class="ti ti-diamonds"></i>Token</button>
+    <button class="nb" onclick="var r=currentRole||'worker';tabTo(r==='worker'?'s-profile-worker':'s-profile-jobgiver')"><i class="ti ti-building"></i>Profile</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     THREAD (shared, dynamic)
+══════════════════════════════════════ -->
+<div id="s-thread" class="sc">
+  <div class="hdr" id="th-hdr">
+    <button class="hback" onclick="pop()"><i class="ti ti-arrow-left"></i></button>
+    <div id="th-av" class="hav">R</div>
+    <div style="flex:1;"><div class="htitle" id="th-title">JOB-0000</div><div class="hsub" id="th-sub">—</div></div>
+    <span class="pill" id="th-pill">—</span>
+  </div>
+  <div class="tbg" id="th-body">
+    <!-- rendered by JS -->
+  </div>
+  <div class="actbar" id="th-actions">
+    <!-- rendered by JS -->
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     CHAT SCREEN (token messenger hub)
+══════════════════════════════════════ -->
+<div id="s-chat" class="sc">
+  <div class="hdr hdr-w"><button class="hback" onclick="var r=currentRole||'worker';tabTo(r==='worker'?'s-home-worker':'s-home-jobgiver');renderHome()"><i class="ti ti-arrow-left"></i></button><div style="flex:1;"><div class="htitle">Token Chat</div><div class="hsub">Messenger · <span id="chat-role-label">Worker</span></div></div></div>
+  <div style="padding:10px 14px 0;flex-shrink:0;"><select id="chat-job-select" style="width:100%;height:40px;border-radius:var(--r);border:0.5px solid var(--border);padding:0 10px;font-size:13px;outline:none;background:var(--white);"></select></div>
+  <div class="scroll" id="chat-msgs"></div>
+  <div class="chat-bar" id="chat-options"></div>
+</div>
+
+<!-- ══════════════════════════════════════
+     TOKEN REFERENCE (shared)
+══════════════════════════════════════ -->
+<div id="s-tokens" class="sc">
+  <div class="hdr" id="tok-hdr">
+    <div style="flex:1;"><div class="htitle">Token Reference</div><div class="hsub">All token types</div></div>
+  </div>
+  <div class="scroll">
+    <div class="tpl-grid">
+      <div class="tpl-card" style="border-color:var(--green);background:var(--green-light);"><div class="tpl-card-left"><div class="tpl-icon" style="background:var(--green-light);"><i class="ti ti-file-plus" style="color:var(--green-dark);"></i></div><div><div class="tpl-name" style="color:var(--green-dark);">Issue Job Offer</div><div class="tpl-desc">Employer issues a formal job offer</div></div></div><div class="tpl-num">1</div></div>
+      <div class="tpl-card" style="border-color:var(--red);background:var(--red-light);"><div class="tpl-card-left"><div class="tpl-icon" style="background:var(--red-light);"><i class="ti ti-circle-check" style="color:var(--red);"></i></div><div><div class="tpl-name" style="color:var(--red);">Accept Job Offer</div><div class="tpl-desc">Worker accepts and binds the contract</div></div></div><div class="tpl-num">2</div></div>
+      <div class="tpl-card" style="border-color:var(--red);background:var(--red-light);"><div class="tpl-card-left"><div class="tpl-icon" style="background:var(--red-light);"><i class="ti ti-x" style="color:var(--red);"></i></div><div><div class="tpl-name" style="color:var(--red);">Reject Job Offer</div><div class="tpl-desc">Worker declines the offer</div></div></div><div class="tpl-num">3</div></div>
+      <div class="tpl-card" style="border-color:var(--green);background:var(--green-light);"><div class="tpl-card-left"><div class="tpl-icon" style="background:var(--green-light);"><i class="ti ti-calendar-check" style="color:var(--green-dark);"></i></div><div><div class="tpl-name" style="color:var(--green-dark);">Allow to Start</div><div class="tpl-desc">Employer clears worker to begin</div></div></div><div class="tpl-num">4</div></div>
+      <div class="tpl-card" style="border-color:var(--red);background:var(--red-light);"><div class="tpl-card-left"><div class="tpl-icon" style="background:var(--red-light);"><i class="ti ti-map-pin" style="color:var(--red);"></i></div><div><div class="tpl-name" style="color:var(--red);">Site Check-In</div><div class="tpl-desc">Worker confirms presence on site</div></div></div><div class="tpl-num">5</div></div>
+      <div class="tpl-card" style="border-color:var(--red);background:var(--red-light);"><div class="tpl-card-left"><div class="tpl-icon" style="background:var(--red-light);"><i class="ti ti-player-skip-forward" style="color:var(--red);"></i></div><div><div class="tpl-name" style="color:var(--red);">Rolling Job Process</div><div class="tpl-desc">Worker advances job to next stage</div></div></div><div class="tpl-num">6</div></div>
+      <div class="tpl-card" style="border-color:var(--red);background:var(--red-light);"><div class="tpl-card-left"><div class="tpl-icon" style="background:var(--red-light);"><i class="ti ti-player-stop" style="color:var(--red);"></i></div><div><div class="tpl-name" style="color:var(--red);">Refuse to Continue</div><div class="tpl-desc">Worker refuses and cancels</div></div></div><div class="tpl-num">7</div></div>
+      <div class="tpl-card" style="border-color:var(--green);background:var(--green-light);"><div class="tpl-card-left"><div class="tpl-icon" style="background:var(--green-light);"><i class="ti ti-file-off" style="color:var(--green-dark);"></i></div><div><div class="tpl-name" style="color:var(--green-dark);">Terminate Contract</div><div class="tpl-desc">Employer ends the contract</div></div></div><div class="tpl-num">8</div></div>
+      <div class="tpl-card" style="border-color:var(--red);background:var(--red-light);"><div class="tpl-card-left"><div class="tpl-icon" style="background:var(--red-light);"><i class="ti ti-file-check" style="color:var(--red);"></i></div><div><div class="tpl-name" style="color:var(--red);">Mark Work Done</div><div class="tpl-desc">Worker submits work completion</div></div></div><div class="tpl-num">9</div></div>
+      <div class="tpl-card" style="border-color:var(--green);background:var(--green-light);"><div class="tpl-card-left"><div class="tpl-icon" style="background:var(--green-light);"><i class="ti ti-coin" style="color:var(--green-dark);"></i></div><div><div class="tpl-name" style="color:var(--green-dark);">Work Completion Accepted</div><div class="tpl-desc">Employer accepts work completion</div></div></div><div class="tpl-num">10</div></div>
+      <div class="tpl-card" style="border-color:var(--green);background:var(--green-light);"><div class="tpl-card-left"><div class="tpl-icon" style="background:var(--green-light);"><i class="ti ti-hammer" style="color:var(--green-dark);"></i></div><div><div class="tpl-name" style="color:var(--green-dark);">Raise QAC Complaint</div><div class="tpl-desc">Employer files a quality complaint</div></div></div><div class="tpl-num">11</div></div>
+      <div class="tpl-card" style="border-color:var(--red);background:var(--red-light);"><div class="tpl-card-left"><div class="tpl-icon" style="background:var(--red-light);"><i class="ti ti-hammer" style="color:var(--red);"></i></div><div><div class="tpl-name" style="color:var(--red);">Challenge QAC Complaint</div><div class="tpl-desc">Worker challenges the complaint</div></div></div><div class="tpl-num">12</div></div>
+      <div class="tpl-card" style="border-color:var(--red);background:var(--red-light);"><div class="tpl-card-left"><div class="tpl-icon" style="background:var(--red-light);"><i class="ti ti-refresh" style="color:var(--red);"></i></div><div><div class="tpl-name" style="color:var(--red);">Request Redo Permission</div><div class="tpl-desc">Worker requests permission to redo work</div></div></div><div class="tpl-num">13</div></div>
+      <div class="tpl-card" style="border-color:var(--green);background:var(--green-light);"><div class="tpl-card-left"><div class="tpl-icon" style="background:var(--green-light);"><i class="ti ti-file-redo" style="color:var(--green-dark);"></i></div><div><div class="tpl-name" style="color:var(--green-dark);">Issue Redo Offer</div><div class="tpl-desc">Employer issues offer with revised conditions</div></div></div><div class="tpl-num">14</div></div>
+      <div class="tpl-card" style="border-color:var(--red);background:var(--red-light);"><div class="tpl-card-left"><div class="tpl-icon" style="background:var(--red-light);"><i class="ti ti-circle-check" style="color:var(--red);"></i></div><div><div class="tpl-name" style="color:var(--red);">Redo Offer Accepted</div><div class="tpl-desc">Worker accepts the revised redo offer</div></div></div><div class="tpl-num">15</div></div>
+      <div class="tpl-card" style="border-color:var(--red);background:var(--red-light);"><div class="tpl-card-left"><div class="tpl-icon" style="background:var(--red-light);"><i class="ti ti-x" style="color:var(--red);"></i></div><div><div class="tpl-name" style="color:var(--red);">Redo Offer Rejected</div><div class="tpl-desc">Worker rejects the revised redo offer</div></div></div><div class="tpl-num">16</div></div>
+      <div class="tpl-card" style="border-color:var(--red);background:var(--red-light);"><div class="tpl-card-left"><div class="tpl-icon" style="background:var(--red-light);"><i class="ti ti-coin" style="color:var(--red);"></i></div><div><div class="tpl-name" style="color:var(--red);">Worker Demand Compensation</div><div class="tpl-desc">Worker demands compensation</div></div></div><div class="tpl-num">17</div></div>
+      <div class="tpl-card" style="border-color:var(--green);background:var(--green-light);"><div class="tpl-card-left"><div class="tpl-icon" style="background:var(--green-light);"><i class="ti ti-coin" style="color:var(--green-dark);"></i></div><div><div class="tpl-name" style="color:var(--green-dark);">Jobgiver Demand Compensation</div><div class="tpl-desc">Jobgiver demands compensation</div></div></div><div class="tpl-num">18</div></div>
+    </div>
+  </div>
+  <div class="nav" id="tok-nav">
+    <button class="nb" onclick="var r=currentRole||'worker';tabTo(r==='worker'?'s-home-worker':'s-home-jobgiver');renderHome()"><div class="nb-wrap"><i class="ti ti-briefcase"></i></div>Jobs</button>
+    <button class="nb on-w" id="tok-nav-tokens"><i class="ti ti-diamonds"></i>Token</button>
+    <button class="nb" onclick="var r=currentRole||'worker';tabTo(r==='worker'?'s-profile-worker':'s-profile-jobgiver')"><i class="ti ti-user"></i>Profile</button>
+  </div>
+</div>
+
+<!-- JOBGIVER TYPE SHEET -->
+<div id="jgtype-overlay" onclick="closeJobgiverTypeSheet()"></div>
+<div id="jgtype-sheet">
+  <div style="width:36px;height:4px;border-radius:99px;background:var(--border);margin:12px auto 18px;"></div>
+  <div style="padding:0 24px 28px;">
+    <div style="font-size:20px;font-weight:700;margin-bottom:6px;text-align:center;">Register as</div>
+    <div style="font-size:14px;color:var(--t2);text-align:center;margin-bottom:24px;">Choose how you want to register as a Job Giver</div>
+    <div onclick="closeJobgiverTypeSheet();push('s-istep1')" style="border-radius:var(--r);border:2px solid var(--purple);padding:18px;display:flex;align-items:center;gap:14px;cursor:pointer;margin-bottom:12px;">
+      <div style="width:48px;height:48px;border-radius:14px;background:var(--purple-light);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+        <i class="ti ti-user" style="font-size:24px;color:var(--purple);"></i>
+      </div>
+      <div style="flex:1;">
+        <div style="font-size:16px;font-weight:700;color:var(--purple);margin-bottom:3px;">Individual</div>
+        <div style="font-size:13px;color:var(--t2);line-height:1.4;">Register with Aadhaar to offer jobs and manage workers as an individual</div>
+      </div>
+      <i class="ti ti-chevron-right" style="font-size:20px;color:var(--purple);"></i>
+    </div>
+    <div onclick="closeJobgiverTypeSheet();push('s-estep1')" style="border-radius:var(--r);border:2px solid var(--purple);padding:18px;display:flex;align-items:center;gap:14px;cursor:pointer;">
+      <div style="width:48px;height:48px;border-radius:14px;background:var(--purple-light);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+        <i class="ti ti-building" style="font-size:24px;color:var(--purple);"></i>
+      </div>
+      <div style="flex:1;">
+        <div style="font-size:16px;font-weight:700;color:var(--purple);margin-bottom:3px;">Company</div>
+        <div style="font-size:13px;color:var(--t2);line-height:1.4;">Register with GSTIN from the MCA registry to post jobs and manage workers</div>
+      </div>
+      <i class="ti ti-chevron-right" style="font-size:20px;color:var(--purple);"></i>
+    </div>
+  </div>
+</div>
+
+<!-- INVITE TOKEN SHEET -->
+<div id="invite-overlay" onclick="closeInviteSheet()"></div>
+<div id="invite-sheet">
+  <div class="is-handle"></div>
+  <div class="is-hdr">
+    <div class="is-hdr-icon"><i class="ti ti-file-plus"></i></div>
+    <div>
+      <div class="is-hdr-title">New Invite Token</div>
+      <div class="is-hdr-sub">Token #1 · Job Offer — sent to worker</div>
+    </div>
+    <button class="is-close" onclick="closeInviteSheet()"><i class="ti ti-x"></i></button>
+  </div>
+  <div class="is-body">
+
+    <!-- Live token preview -->
+    <div class="is-token">
+      <div class="is-token-tag">
+        <span class="is-token-tid">#1</span>
+        <span class="is-token-type">Job Offer · Draft</span>
+      </div>
+      <div class="is-token-desc">A formal job offer will be issued and recorded on the national employment register (EPFO).</div>
+      <div class="is-token-row"><span class="is-token-lbl">Job Giver</span><span class="is-token-val">Murugappan Construction Co.</span></div>
+      <div class="is-token-row"><span class="is-token-lbl">Worker</span><span class="is-token-val" id="it-worker-preview">—</span></div>
+      <div class="is-token-row"><span class="is-token-lbl">Position</span><span class="is-token-val" id="it-position-preview">—</span></div>
+      <div class="is-token-row"><span class="is-token-lbl">Salary</span><span class="is-token-val" id="it-salary-preview">—</span></div>
+      <div class="is-token-row"><span class="is-token-lbl">Start Date</span><span class="is-token-val" id="it-date-preview">—</span></div>
+      <div class="is-token-row"><span class="is-token-lbl">Duration</span><span class="is-token-val" id="it-duration-preview">—</span></div>
+      <div class="is-token-row"><span class="is-token-lbl">Expires in</span><span class="is-token-val" style="color:var(--amber);">48 hours</span></div>
+    </div>
+
+    <!-- Worker -->
+    <div class="is-fld">
+      <label>Worker Employee ID</label>
+      <div style="display:flex;gap:8px;">
+        <input type="text" inputmode="numeric" maxlength="4" class="wi-box" data-idx="0" placeholder="XXXX" style="text-align:center;font-family:monospace;font-size:18px;letter-spacing:2px;"
+          oninput="var v=this.value.replace(/\D/g,'');this.value=v;var p=document.getElementById('it-worker-preview');var b=document.querySelectorAll('.wi-box');p.textContent=Array.from(b).map(x=>x.value.padEnd(4,'_')).join('-');if(v.length===4){var n=parseInt(this.dataset.idx)+1;if(n<4)b[n].focus();}">
+        <input type="text" inputmode="numeric" maxlength="4" class="wi-box" data-idx="1" placeholder="XXXX" style="text-align:center;font-family:monospace;font-size:18px;letter-spacing:2px;"
+          oninput="var v=this.value.replace(/\D/g,'');this.value=v;var p=document.getElementById('it-worker-preview');var b=document.querySelectorAll('.wi-box');p.textContent=Array.from(b).map(x=>x.value.padEnd(4,'_')).join('-');if(v.length===4){var n=parseInt(this.dataset.idx)+1;if(n<4)b[n].focus();}">
+        <input type="text" inputmode="numeric" maxlength="4" class="wi-box" data-idx="2" placeholder="XXXX" style="text-align:center;font-family:monospace;font-size:18px;letter-spacing:2px;"
+          oninput="var v=this.value.replace(/\D/g,'');this.value=v;var p=document.getElementById('it-worker-preview');var b=document.querySelectorAll('.wi-box');p.textContent=Array.from(b).map(x=>x.value.padEnd(4,'_')).join('-');if(v.length===4){var n=parseInt(this.dataset.idx)+1;if(n<4)b[n].focus();}">
+        <input type="text" inputmode="numeric" maxlength="4" class="wi-box" data-idx="3" placeholder="XXXX" style="text-align:center;font-family:monospace;font-size:18px;letter-spacing:2px;"
+          oninput="var v=this.value.replace(/\D/g,'');this.value=v;var p=document.getElementById('it-worker-preview');var b=document.querySelectorAll('.wi-box');p.textContent=Array.from(b).map(x=>x.value.padEnd(4,'_')).join('-');">
+      </div>
+    </div>
+
+    <!-- Position + Salary -->
+    <div class="is-fld-row">
+      <div class="is-fld">
+        <label>Position / Role</label>
+        <input type="text" placeholder="e.g. Mason"
+          oninput="document.getElementById('it-position-preview').textContent=this.value||'—'">
+      </div>
+      <div class="is-fld">
+        <label>Monthly Salary (₹)</label>
+        <input type="number" placeholder="e.g. 32000"
+          oninput="document.getElementById('it-salary-preview').textContent=this.value?'₹ '+Number(this.value).toLocaleString('en-IN')+' / mo':'—'">
+      </div>
+    </div>
+
+    <!-- Start date + Duration -->
+    <div class="is-fld-row">
+      <div class="is-fld">
+        <label>Start Date</label>
+        <input type="date"
+          oninput="document.getElementById('it-date-preview').textContent=this.value?new Date(this.value).toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}):'—'">
+      </div>
+      <div class="is-fld">
+        <label>Duration</label>
+        <select onchange="document.getElementById('it-duration-preview').textContent=this.value">
+          <option value="—">Select…</option>
+          <option>3 months</option>
+          <option>6 months</option>
+          <option>12 months</option>
+          <option>24 months</option>
+          <option>Ongoing</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Location -->
+    <div class="is-fld">
+      <label>Work Location</label>
+      <input type="text" placeholder="e.g. Chennai Industrial Estate, Gate 2">
+    </div>
+
+    <!-- Note -->
+    <div class="is-fld">
+      <label>Note to worker (optional)</label>
+      <input type="text" placeholder="e.g. Bring original Aadhaar on Day 1">
+    </div>
+
+  </div>
+  <div class="is-foot">
+    <button class="btn btn-out-purple" style="flex:1;" onclick="closeInviteSheet()">Cancel</button>
+    <button class="btn btn-purple" style="flex:2;" onclick="sendInviteToken()">
+      <i class="ti ti-send" style="font-size:17px;"></i> Send Invite Token
+    </button>
+  </div>
+</div>
+
+<!-- ── TOKEN SHEET ── -->
+<div id="tok-overlay" onclick="tokClose()"></div>
+<div id="tok-sheet">
+  <div class="is-handle"></div>
+  <div class="is-hdr">
+    <div class="is-hdr-icon" id="ts-hdr-icon"><i class="ti ti-calendar-check"></i></div>
+    <div>
+      <div class="is-hdr-title" id="ts-hdr-title">Token</div>
+      <div class="is-hdr-sub" id="ts-hdr-sub">Fill in the details</div>
+    </div>
+    <button class="is-close" onclick="tokClose()"><i class="ti ti-x"></i></button>
+  </div>
+  <div class="is-body" id="ts-body">
+    <!-- injected by JS -->
+  </div>
+  <div class="is-foot" id="ts-foot">
+    <button class="btn btn-out-purple" style="flex:1;" onclick="tokClose()">Cancel</button>
+    <button class="btn btn-purple" style="flex:2;" id="ts-submit" onclick="tokSubmit()">
+      <i class="ti ti-send" style="font-size:17px;"></i> <span id="ts-submit-label">Submit</span>
+    </button>
+  </div>
+</div>
+
+<!-- LOGOUT SHEET -->
+<div id="logout-sheet-overlay" onclick="closeLogoutSheet()"></div>
+<div id="logout-sheet">
+  <div class="ls-handle"></div>
+  <div id="ls-av" class="ls-avatar"></div>
+  <div id="ls-name" class="ls-name"></div>
+  <div id="ls-id" class="ls-id"></div>
+  <div class="ls-divider"></div>
+  <div class="ls-row" onclick="closeLogoutSheet(); push(currentRole==='worker'?'s-profile-worker':'s-profile-jobgiver')">
+    <i class="ti ti-user" id="ls-prof-icon"></i>
+    <span>View Profile</span>
+  </div>
+  <div class="ls-row" onclick="closeLogoutSheet(); toast('Notifications')">
+    <i class="ti ti-bell" id="ls-notif-icon"></i>
+    <span>Notifications</span>
+  </div>
+  <div class="ls-divider" style="margin-top:4px;"></div>
+  <div class="ls-row" onclick="closeLogoutSheet(); signOut()">
+    <i class="ti ti-logout" style="color:var(--red);"></i>
+    <span style="color:var(--red);">Sign out</span>
+  </div>
+</div>
+
+<div id="toast"></div>
+</div>
+
+<script>
+const hist = [];
+const TOKENS = [
+  { n:1, name:'Issue Job Offer', desc:'Employer issues a formal job offer', icon:'file-plus', role:'jobgiver' },
+  { n:2, name:'Accept Job Offer', desc:'Worker accepts and binds the contract', icon:'circle-check', role:'worker' },
+  { n:3, name:'Reject Job Offer', desc:'Worker declines the offer', icon:'x', role:'worker' },
+  { n:4, name:'Allow to Start', desc:'Employer clears worker to begin', icon:'calendar-check', role:'jobgiver' },
+  { n:5, name:'Site Check-In', desc:'Worker confirms presence on site', icon:'map-pin', role:'worker' },
+  { n:6, name:'Rolling Job Process', desc:'Worker advances job to next stage', icon:'player-skip-forward', role:'worker' },
+  { n:7, name:'Refuse to Continue', desc:'Worker refuses and cancels', icon:'player-stop', role:'worker' },
+  { n:8, name:'Terminate Contract', desc:'Employer ends the contract', icon:'file-off', role:'jobgiver' },
+  { n:9, name:'Mark Work Done', desc:'Worker submits work completion', icon:'file-check', role:'worker' },
+  { n:10, name:'Work Completion Accepted', desc:'Employer accepts work completion', icon:'coin', role:'jobgiver' },
+  { n:11, name:'Raise QAC Complaint', desc:'Employer files a quality complaint', icon:'hammer', role:'jobgiver' },
+  { n:12, name:'Challenge QAC Complaint', desc:'Worker challenges the complaint', icon:'hammer', role:'worker' },
+  { n:13, name:'Request Redo Permission', desc:'Worker requests permission to redo work', icon:'refresh', role:'worker' },
+  { n:14, name:'Issue Redo Offer', desc:'Employer issues offer with revised conditions', icon:'file-redo', role:'jobgiver' },
+  { n:15, name:'Redo Offer Accepted', desc:'Worker accepts the revised redo offer', icon:'circle-check', role:'worker' },
+  { n:16, name:'Redo Offer Rejected', desc:'Worker rejects the revised redo offer', icon:'x', role:'worker' },
+  { n:17, name:'Worker Demand Compensation', desc:'Worker demands compensation', icon:'coin', role:'worker' },
+  { n:18, name:'Jobgiver Demand Compensation', desc:'Jobgiver demands compensation', icon:'coin', role:'jobgiver' },
+];
+let currentRole = 'worker';
+const DATA_VER = 2;
+const storedVer = (function(){ try { return parseInt(sessionStorage.getItem('nsp-ver'),10)||0; } catch(e){ return 0; } })();
+if (storedVer < DATA_VER) {
+  try {
+    sessionStorage.removeItem('nsp-jobs');
+    sessionStorage.removeItem('nsp-eid');
+    sessionStorage.removeItem('nsp-register');
+    sessionStorage.removeItem('nsp-gid');
+    sessionStorage.removeItem('nsp-gstin');
+    sessionStorage.removeItem('nsp-jobgiver-register');
+  } catch(e){}
+  try { sessionStorage.setItem('nsp-ver', String(DATA_VER)); } catch(e){}
+}
+function saveJobs() { try { sessionStorage.setItem('nsp-jobs', JSON.stringify(JOBS)); } catch(e) {} }
+const DEFAULT_JOBS = [
+  { id:'JOB-0001', company:'Murugappan Construction Co.', worker:'Ramesh Kumar', workerId:'EMP-7832',
+    position:'Senior Electrician', salary:42000, location:'Chennai Industrial Estate, Gate 2',
+    startDate:'01 Jun 2025', duration:'12 months', status:'active',
+    tokens:[
+      {id:1,label:'Issue Job Offer',from:'jobgiver',ts:Date.now()-86400000*7,data:{position:'Senior Electrician',salary:'₹ 42,000 / month',location:'Chennai Industrial Estate, Gate 2',startDate:'01 Jun 2025',duration:'12 months'}},
+      {id:2,label:'Accept Job Offer',from:'worker',ts:Date.now()-86400000*6,data:{response:'Accepted'}},
+      {id:4,label:'Allow to Start',from:'jobgiver',ts:Date.now()-86400000*5,data:{scheduled:'01 Jun 2025',confirmed:'Approved'}},
+      {id:5,label:'Site Check-In',from:'worker',ts:Date.now()-86400000*4,data:{'check-in':'01 Jun 2025, 07:45',location:'Gate 2, Ambattur'}},
+      {id:6,label:'Rolling Job Process',from:'worker',ts:Date.now()-86400000*2,data:{stage:'In Progress',note:'Electrical work underway'}}
+    ]},
+  { id:'JOB-0002', company:'Tamil Nadu Roads Ltd.', worker:'Ramesh Kumar', workerId:'EMP-7832',
+    position:'Site Supervisor', salary:55000, location:'Tambaram, Chennai',
+    startDate:'15 May 2025', duration:'6 months', status:'in-progress',
+    tokens:[
+      {id:1,label:'Issue Job Offer',from:'jobgiver',ts:Date.now()-86400000*22,data:{position:'Site Supervisor',salary:'₹ 55,000 / month',location:'Tambaram, Chennai',startDate:'15 May 2025',duration:'6 months'}},
+      {id:2,label:'Accept Job Offer',from:'worker',ts:Date.now()-86400000*21,data:{response:'Accepted'}},
+      {id:4,label:'Allow to Start',from:'jobgiver',ts:Date.now()-86400000*20,data:{scheduled:'15 May 2025',confirmed:'Approved',note:'Report to Site Office'}},
+      {id:5,label:'Site Check-In',from:'worker',ts:Date.now()-86400000*19,data:{'check-in':'15 May 2025, 08:00',location:'Tambaram Site Office'}},
+      {id:6,label:'Rolling Job Process',from:'worker',ts:Date.now()-86400000*18,data:{stage:'In Progress',note:'Work commenced'}}
+    ]},
+  { id:'JOB-0003', company:'L&T Infrastructure', worker:'Ramesh Kumar', workerId:'EMP-7832',
+    position:'Lead Electrician', salary:48500, location:'Chennai Port Area',
+    startDate:'10 Apr 2025', duration:'3 months', status:'completed',
+    tokens:[
+      {id:1,label:'Issue Job Offer',from:'jobgiver',ts:Date.now()-86400000*62,data:{position:'Lead Electrician',salary:'₹ 48,500 / month',location:'Chennai Port Area',startDate:'10 Apr 2025',duration:'3 months'}},
+      {id:2,label:'Accept Job Offer',from:'worker',ts:Date.now()-86400000*61,data:{response:'Accepted'}},
+      {id:4,label:'Allow to Start',from:'jobgiver',ts:Date.now()-86400000*60,data:{scheduled:'10 Apr 2025',confirmed:'Approved'}},
+      {id:5,label:'Site Check-In',from:'worker',ts:Date.now()-86400000*59,data:{'check-in':'10 Apr 2025, 07:30',location:'Chennai Port Area'}},
+      {id:6,label:'Rolling Job Process',from:'worker',ts:Date.now()-86400000*58,data:{stage:'In Progress'}},
+      {id:9,label:'Mark Work Done',from:'worker',ts:Date.now()-86400000*10,data:{note:'All tasks completed.'}},
+      {id:10,label:'Work Completion Accepted',from:'jobgiver',ts:Date.now()-86400000*5,data:{note:'All work completed and accepted per scope.'}}
+    ]},
+  { id:'JOB-0004', company:'AVR Buildtech Pvt Ltd', worker:'Ramesh Kumar', workerId:'EMP-7832',
+    position:'Foreman', salary:36000, location:'Ambattur Industrial Estate',
+    startDate:'20 May 2025', duration:'6 months', status:'active',
+    tokens:[
+      {id:1,label:'Issue Job Offer',from:'jobgiver',ts:Date.now()-86400000*30,data:{position:'Foreman',salary:'₹ 36,000 / month',location:'Ambattur Industrial Estate',startDate:'20 May 2025',duration:'6 months'}},
+      {id:2,label:'Accept Job Offer',from:'worker',ts:Date.now()-86400000*29,data:{response:'Accepted'}},
+      {id:4,label:'Allow to Start',from:'jobgiver',ts:Date.now()-86400000*28,data:{scheduled:'20 May 2025',confirmed:'Approved'}},
+      {id:5,label:'Site Check-In',from:'worker',ts:Date.now()-86400000*27,data:{'check-in':'20 May 2025, 08:00',location:'Ambattur Industrial Estate'}},
+      {id:6,label:'Rolling Job Process',from:'worker',ts:Date.now()-86400000*20,data:{stage:'In Progress',note:'Supervision started'}}
+    ]},
+  { id:'JOB-0005', company:'Sri Balaji Plumbing Works', worker:'Ramesh Kumar', workerId:'EMP-7832',
+    position:'Plumber', salary:32000, location:'Chennai Water Board Project',
+    startDate:'01 May 2025', duration:'12 months', status:'active',
+    tokens:[
+      {id:1,label:'Issue Job Offer',from:'jobgiver',ts:Date.now()-86400000*47,data:{position:'Plumber',salary:'₹ 32,000 / month',location:'Chennai Water Board Project',startDate:'01 May 2025',duration:'12 months'}},
+      {id:2,label:'Accept Job Offer',from:'worker',ts:Date.now()-86400000*46,data:{response:'Accepted'}},
+      {id:4,label:'Allow to Start',from:'jobgiver',ts:Date.now()-86400000*45,data:{scheduled:'01 May 2025',confirmed:'Approved'}},
+      {id:5,label:'Site Check-In',from:'worker',ts:Date.now()-86400000*44,data:{'check-in':'01 May 2025, 07:15',location:'Water Board Project'}},
+      {id:6,label:'Rolling Job Process',from:'worker',ts:Date.now()-86400000*40,data:{stage:'In Progress'}},
+      {id:9,label:'Mark Work Done',from:'worker',ts:Date.now()-86400000*7,data:{note:'Plumbing work completed.'}},
+      {id:11,label:'Raise QAC Complaint',from:'jobgiver',ts:Date.now()-86400000*5,data:{severity:'Major',note:'Pipe joints not per spec.'}},
+      {id:12,label:'Challenge QAC Complaint',from:'worker',ts:Date.now()-86400000*3,data:{response:'All joints tested and approved.'}}
+    ]},
+  { id:'JOB-0006', company:'Murugappan Construction Co.', worker:'Karthik Selvam', workerId:'EMP-6140',
+    position:'Welder', salary:38000, location:'Ambattur Factory',
+    startDate:'10 Jan 2025', duration:'6 months', status:'cancelled',
+    tokens:[
+      {id:1,label:'Issue Job Offer',from:'jobgiver',ts:Date.now()-86400000*150,data:{position:'Welder',salary:'₹ 38,000 / month',location:'Ambattur Factory',startDate:'10 Jan 2025',duration:'6 months'}},
+      {id:2,label:'Accept Job Offer',from:'worker',ts:Date.now()-86400000*149,data:{response:'Accepted'}},
+      {id:8,label:'Terminate Contract',from:'jobgiver',ts:Date.now()-86400000*120,data:{reason:'Mutual agreement',note:'Project scope reduced.'}}
+    ]},
+  { id:'JOB-0007', company:'Tamil Nadu Roads Ltd.', worker:'Dinesh Pillai', workerId:'EMP-5219',
+    position:'Heavy Driver', salary:35000, location:'Tambaram Depot',
+    startDate:'01 Mar 2025', duration:'12 months', status:'in-progress',
+    tokens:[
+      {id:1,label:'Issue Job Offer',from:'jobgiver',ts:Date.now()-86400000*92,data:{position:'Heavy Driver',salary:'₹ 35,000 / month',location:'Tambaram Depot',startDate:'01 Mar 2025',duration:'12 months'}},
+      {id:2,label:'Accept Job Offer',from:'worker',ts:Date.now()-86400000*91,data:{response:'Accepted'}},
+      {id:4,label:'Allow to Start',from:'jobgiver',ts:Date.now()-86400000*90,data:{scheduled:'01 Mar 2025',confirmed:'Approved'}},
+      {id:5,label:'Site Check-In',from:'worker',ts:Date.now()-86400000*89,data:{'check-in':'01 Mar 2025, 06:00',location:'Tambaram Depot'}},
+      {id:6,label:'Rolling Job Process',from:'worker',ts:Date.now()-86400000*80,data:{stage:'In Progress'}}
+    ]},
+  { id:'JOB-0008', company:'Chennai Port Engineering Ltd', worker:'Ramesh Kumar', workerId:'EMP-7832',
+    position:'Crane Operator', salary:52000, location:'Chennai Port',
+    startDate:'01 Feb 2025', duration:'6 months', status:'active',
+    tokens:[
+      {id:1,label:'Issue Job Offer',from:'jobgiver',ts:Date.now()-86400000*122,data:{position:'Crane Operator',salary:'₹ 52,000 / month',location:'Chennai Port',startDate:'01 Feb 2025',duration:'6 months'}},
+      {id:2,label:'Accept Job Offer',from:'worker',ts:Date.now()-86400000*121,data:{response:'Accepted'}},
+      {id:4,label:'Allow to Start',from:'jobgiver',ts:Date.now()-86400000*120,data:{scheduled:'01 Feb 2025',confirmed:'Approved'}},
+      {id:5,label:'Site Check-In',from:'worker',ts:Date.now()-86400000*119,data:{'check-in':'01 Feb 2025, 07:00',location:'Chennai Port'}},
+      {id:6,label:'Rolling Job Process',from:'worker',ts:Date.now()-86400000*110,data:{stage:'In Progress'}},
+      {id:9,label:'Mark Work Done',from:'worker',ts:Date.now()-86400000*20,data:{note:'Crane operations completed.'}},
+      {id:11,label:'Raise QAC Complaint',from:'jobgiver',ts:Date.now()-86400000*15,data:{severity:'Minor',note:'Safety log missing.'}},
+      {id:13,label:'Request Redo Permission',from:'worker',ts:Date.now()-86400000*10,data:{reason:'Rectifying safety documentation.'}},
+      {id:14,label:'Issue Redo Offer',from:'jobgiver',ts:Date.now()-86400000*5,data:{terms:'Complete safety logs within 7 days.'}}
+    ]},
+  { id:'JOB-0009', company:'Green Valley Constructions', worker:'Ramesh Kumar', workerId:'EMP-7832',
+    position:'Mason', salary:30000, location:'Thiruvanmiyur Site',
+    startDate:'15 Jun 2025', duration:'3 months', status:'in-progress',
+    tokens:[
+      {id:1,label:'Issue Job Offer',from:'jobgiver',ts:Date.now()-86400000*4,data:{position:'Mason',salary:'₹ 30,000 / month',location:'Thiruvanmiyur Site',startDate:'15 Jun 2025',duration:'3 months'}},
+      {id:2,label:'Accept Job Offer',from:'worker',ts:Date.now()-86400000*3,data:{response:'Accepted'}},
+      {id:4,label:'Allow to Start',from:'jobgiver',ts:Date.now()-86400000*2,data:{scheduled:'15 Jun 2025',confirmed:'Approved'}},
+      {id:5,label:'Site Check-In',from:'worker',ts:Date.now()-86400000*1,data:{'check-in':'15 Jun 2025, 08:00',location:'Thiruvanmiyur Site'}},
+      {id:6,label:'Rolling Job Process',from:'worker',ts:Date.now()-3600000*12,data:{stage:'In Progress',note:'Foundation work started'}},
+      {id:9,label:'Mark Work Done',from:'worker',ts:Date.now()-3600000*2,data:{note:'Masonry work completed.'}}
+    ]},
+  { id:'JOB-0010', company:'City Electric Solutions', worker:'Ramesh Kumar', workerId:'EMP-7832',
+    position:'Electrician', salary:40000, location:'Porur Project',
+    startDate:'20 Jun 2025', duration:'6 months', status:'invited',
+    tokens:[
+      {id:1,label:'Issue Job Offer',from:'jobgiver',ts:Date.now()-86400000*3,data:{position:'Electrician',salary:'₹ 40,000 / month',location:'Porur Project',startDate:'20 Jun 2025',duration:'6 months'}}
+    ]},
+  { id:'JOB-0011', company:'Metro Infra Projects', worker:'Karthik Selvam', workerId:'EMP-6140',
+    position:'Surveyor', salary:45000, location:'Tambaram Bypass',
+    startDate:'01 Apr 2025', duration:'4 months', status:'completed',
+    tokens:[
+      {id:1,label:'Issue Job Offer',from:'jobgiver',ts:Date.now()-86400000*82,data:{position:'Surveyor',salary:'₹ 45,000 / month',location:'Tambaram Bypass',startDate:'01 Apr 2025',duration:'4 months'}},
+      {id:2,label:'Accept Job Offer',from:'worker',ts:Date.now()-86400000*81,data:{response:'Accepted'}},
+      {id:4,label:'Allow to Start',from:'jobgiver',ts:Date.now()-86400000*80,data:{scheduled:'01 Apr 2025',confirmed:'Approved'}},
+      {id:5,label:'Site Check-In',from:'worker',ts:Date.now()-86400000*79,data:{'check-in':'01 Apr 2025, 06:30',location:'Tambaram Bypass'}},
+      {id:6,label:'Rolling Job Process',from:'worker',ts:Date.now()-86400000*70,data:{stage:'In Progress'}},
+      {id:9,label:'Mark Work Done',from:'worker',ts:Date.now()-86400000*15,data:{note:'Survey complete.'}},
+      {id:10,label:'Work Completion Accepted',from:'jobgiver',ts:Date.now()-86400000*10,data:{note:'Survey work completed and accepted.'}}
+    ]},
+  { id:'JOB-0012', company:'East Coast Logistics', worker:'Dinesh Pillai', workerId:'EMP-5219',
+    position:'Rigger', salary:33000, location:'Chennai Port Area',
+    startDate:'01 Jun 2025', duration:'3 months', status:'active',
+    tokens:[
+      {id:1,label:'Issue Job Offer',from:'jobgiver',ts:Date.now()-86400000*12,data:{position:'Rigger',salary:'₹ 33,000 / month',location:'Chennai Port Area',startDate:'01 Jun 2025',duration:'3 months'}},
+      {id:2,label:'Accept Job Offer',from:'worker',ts:Date.now()-86400000*11,data:{response:'Accepted'}},
+      {id:4,label:'Allow to Start',from:'jobgiver',ts:Date.now()-86400000*10,data:{scheduled:'01 Jun 2025',confirmed:'Approved'}},
+      {id:5,label:'Site Check-In',from:'worker',ts:Date.now()-86400000*8,data:{'check-in':'01 Jun 2025, 07:00',location:'Port Area'}},
+      {id:6,label:'Rolling Job Process',from:'worker',ts:Date.now()-86400000*5,data:{stage:'In Progress'}},
+      {id:9,label:'Mark Work Done',from:'worker',ts:Date.now()-86400000*2,data:{note:'Rigging work done.'}},
+      {id:11,label:'Raise QAC Complaint',from:'jobgiver',ts:Date.now()-86400000*1,data:{severity:'Critical',note:'Safety harness not used.'}}
+    ]},
+  { id:'JOB-0013', company:'Murugappan Construction Co.', worker:'Dinesh Pillai', workerId:'EMP-5219',
+    position:'Forklift Operator', salary:31000, location:'Ambattur Factory',
+    startDate:'01 Jun 2025', duration:'6 months', status:'active',
+    tokens:[
+      {id:1,label:'Issue Job Offer',from:'jobgiver',ts:Date.now()-86400000*18,data:{position:'Forklift Operator',salary:'₹ 31,000 / month',location:'Ambattur Factory',startDate:'01 Jun 2025',duration:'6 months'}},
+      {id:2,label:'Accept Job Offer',from:'worker',ts:Date.now()-86400000*17,data:{response:'Accepted'}},
+      {id:4,label:'Allow to Start',from:'jobgiver',ts:Date.now()-86400000*16,data:{scheduled:'01 Jun 2025',confirmed:'Approved'}},
+      {id:5,label:'Site Check-In',from:'worker',ts:Date.now()-86400000*15,data:{'check-in':'01 Jun 2025, 06:30',location:'Ambattur Factory'}},
+      {id:6,label:'Rolling Job Process',from:'worker',ts:Date.now()-86400000*8,data:{stage:'In Progress',note:'Material handling ongoing'}}
+    ]},
+  { id:'JOB-0014', company:'Murugappan Construction Co.', worker:'Suresh Babu', workerId:'EMP-8710',
+    position:'Pipe Fitter', salary:34000, location:'Ambattur Factory',
+    startDate:'15 Jun 2025', duration:'3 months', status:'in-progress',
+    tokens:[
+      {id:1,label:'Issue Job Offer',from:'jobgiver',ts:Date.now()-86400000*10,data:{position:'Pipe Fitter',salary:'₹ 34,000 / month',location:'Ambattur Factory',startDate:'15 Jun 2025',duration:'3 months'}},
+      {id:2,label:'Accept Job Offer',from:'worker',ts:Date.now()-86400000*9,data:{response:'Accepted'}},
+      {id:4,label:'Allow to Start',from:'jobgiver',ts:Date.now()-86400000*8,data:{scheduled:'15 Jun 2025',confirmed:'Approved'}},
+      {id:5,label:'Site Check-In',from:'worker',ts:Date.now()-86400000*7,data:{'check-in':'15 Jun 2025, 07:00',location:'Ambattur Factory'}}
+    ]},
+  { id:'JOB-0015', company:'Murugappan Construction Co.', worker:'Karthik Selvam', workerId:'EMP-6140',
+    position:'Safety Officer', salary:44000, location:'Chennai Port',
+    startDate:'01 Mar 2025', duration:'6 months', status:'completed',
+    tokens:[
+      {id:1,label:'Issue Job Offer',from:'jobgiver',ts:Date.now()-86400000*90,data:{position:'Safety Officer',salary:'₹ 44,000 / month',location:'Chennai Port',startDate:'01 Mar 2025',duration:'6 months'}},
+      {id:2,label:'Accept Job Offer',from:'worker',ts:Date.now()-86400000*89,data:{response:'Accepted'}},
+      {id:4,label:'Allow to Start',from:'jobgiver',ts:Date.now()-86400000*88,data:{scheduled:'01 Mar 2025',confirmed:'Approved'}},
+      {id:5,label:'Site Check-In',from:'worker',ts:Date.now()-86400000*87,data:{'check-in':'01 Mar 2025, 06:00',location:'Chennai Port'}},
+      {id:6,label:'Rolling Job Process',from:'worker',ts:Date.now()-86400000*80,data:{stage:'In Progress'}},
+      {id:9,label:'Mark Work Done',from:'worker',ts:Date.now()-86400000*10,data:{note:'Safety audit completed.'}},
+      {id:10,label:'Work Completion Accepted',from:'jobgiver',ts:Date.now()-86400000*5,data:{note:'All safety protocols verified and accepted.'}}
+    ]},
+  { id:'JOB-0016', company:'Murugappan Construction Co.', worker:'Venkatesh Rajan', workerId:'EMP-7354',
+    position:'Welder', salary:36000, location:'Ambattur Factory',
+    startDate:'20 Jun 2025', duration:'6 months', status:'invited',
+    tokens:[
+      {id:1,label:'Issue Job Offer',from:'jobgiver',ts:Date.now()-86400000*2,data:{position:'Welder',salary:'₹ 36,000 / month',location:'Ambattur Factory',startDate:'20 Jun 2025',duration:'6 months'}}
+    ]},
+  { id:'JOB-0017', company:'Murugappan Construction Co.', worker:'Ramesh Kumar', workerId:'EMP-7832',
+    position:'Generator Technician', salary:46000, location:'Chennai Port',
+    startDate:'05 Jun 2025', duration:'3 months', status:'active',
+    tokens:[
+      {id:1,label:'Issue Job Offer',from:'jobgiver',ts:Date.now()-86400000*14,data:{position:'Generator Technician',salary:'₹ 46,000 / month',location:'Chennai Port',startDate:'05 Jun 2025',duration:'3 months'}},
+      {id:2,label:'Accept Job Offer',from:'worker',ts:Date.now()-86400000*13,data:{response:'Accepted'}},
+      {id:4,label:'Allow to Start',from:'jobgiver',ts:Date.now()-86400000*12,data:{scheduled:'05 Jun 2025',confirmed:'Approved'}},
+      {id:5,label:'Site Check-In',from:'worker',ts:Date.now()-86400000*11,data:{'check-in':'05 Jun 2025, 07:00',location:'Chennai Port'}},
+      {id:6,label:'Rolling Job Process',from:'worker',ts:Date.now()-86400000*5,data:{stage:'In Progress',note:'Generator maintenance started'}},
+      {id:9,label:'Mark Work Done',from:'worker',ts:Date.now()-86400000*1,data:{note:'Generator servicing complete.'}}
+    ]}
+];
+const stored = (function(){
+  try {
+    var d = sessionStorage.getItem('nsp-jobs');
+    if (d) return JSON.parse(d);
+    return null;
+  } catch(e){ return null; }
+})();
+const JOBS = (stored && stored.length) ? stored : DEFAULT_JOBS;
+if (!stored) saveJobs();
+let screenActive = null;
+let screenAnimating = false;
+function loadScreen(id) {
+  const tpl = document.getElementById(id);
+  if (!tpl) { console.error('Screen template not found:', id); return null; }
+  const frame = document.getElementById('frame');
+  frame.innerHTML = tpl.innerHTML;
+  return frame;
+}
+function showScreen(id, pushHistory, direction, afterLoad) {
+  if (screenAnimating) return;
+  const tpl = document.getElementById(id);
+  if (!tpl) { console.error('Screen not found:', id); toast('Screen error'); return; }
+  if (id === screenActive) return;
+  if (pushHistory && screenActive) hist.push(screenActive);
+  screenAnimating = true;
+  const frame = document.getElementById('frame');
+  if (!direction) direction = pushHistory ? 'in' : 'in';
+  function doLoad() {
+    frame.innerHTML = tpl.innerHTML;
+    screenActive = id;
+    if (id === 's-tokens') {
+      const isW = (currentRole||'worker') === 'worker';
+      const hdr = document.getElementById('tok-hdr');
+      const navBtn = document.getElementById('tok-nav-tokens');
+      if (hdr) { hdr.className = 'hdr ' + (isW ? 'hdr-w' : 'hdr-e'); }
+      if (navBtn) { navBtn.className = 'nb on-' + (isW ? 'w' : 'e'); }
+    }
+    if (id === 's-profile-worker') {
+      const pel = document.getElementById('profile-eid');
+      if (pel) pel.textContent = fmtEID(getEID());
+    }
+    if (afterLoad) afterLoad();
+    frame.classList.add('in');
+    setTimeout(() => { frame.classList.remove('in'); screenAnimating = false; }, 300);
+  }
+  if (direction === 'out') {
+    frame.classList.add('out');
+    setTimeout(() => { frame.classList.remove('out'); doLoad(); }, 300);
+  } else {
+    doLoad();
+  }
+}
+function push(id) { showScreen(id, true, 'in'); }
+function pop() {
+  if (!hist.length) return;
+  const prev = hist.pop();
+  showScreen(prev, false, 'out', function() {
+    if (prev === 's-home-worker' || prev === 's-home-jobgiver') renderHome();
+  });
+}
+function tabTo(id) { hist.length = 0; showScreen(id, false, 'in'); }
+function resetTo(id) { hist.length = 0; showScreen(id, false, 'in'); }
+function formatEIDInput(el) {
+  let v = el.value.replace(/\D/g, '').slice(0, 16);
+  el.value = v.replace(/(\d{4})(?=\d)/g, '$1-');
+}
+function fmtEID(eid) {
+  return eid.replace(/(\d{4})(?=\d)/g, '$1-');
+}
+function getRegister() {
+  try { return JSON.parse(sessionStorage.getItem('nsp-register')) || []; }
+  catch(e) { return []; }
+}
+function saveRegister(reg) {
+  sessionStorage.setItem('nsp-register', JSON.stringify(reg));
+}
+function generateUniqueEID() {
+  const reg = getRegister();
+  let eid;
+  do { eid = String(Math.floor(1000000000000000 + Math.random() * 9000000000000000)); }
+  while (reg.includes(eid));
+  return eid;
+}
+function assignEmployeeId() {
+  const eid = generateUniqueEID();
+  const reg = getRegister();
+  reg.push(eid);
+  saveRegister(reg);
+  sessionStorage.setItem('nsp-eid', eid);
+  return eid;
+}
+function getEID() {
+  let eid = sessionStorage.getItem('nsp-eid');
+  if (!eid) { eid = assignEmployeeId(); }
+  return eid;
+}
+function completeWorkerReg() {
+  const eid = assignEmployeeId();
+  showScreen('s-success', true, 'in', function() {
+    const el = document.getElementById('eid-val');
+    if (el) el.textContent = fmtEID(eid);
+  });
+}
+function completeEmployerReg() {
+  const gstin = (document.getElementById('e-gstin').value || '33AABCM1234F1Z5').toUpperCase();
+  sessionStorage.setItem('nsp-gstin', gstin);
+  showScreen('s-esuccess', true, 'in', function() {
+    const el = document.getElementById('eid-val');
+    if (el) el.textContent = gstin;
+  });
+}
+function generateJobgiverId() {
+  const letters = 'WERTYPASDFGHKZXCVBNM';
+  const rl = n => Array.from({length:n}, () => letters[Math.floor(Math.random()*letters.length)]).join('');
+  const rd = n => String(Math.floor(Math.pow(10,n-1) + Math.random() * 9 * Math.pow(10,n-1)));
+  return rl(4) + '-' + rd(4) + '-' + rl(4) + '-' + rd(4);
+}
+function getJobgiverRegister() {
+  try { return JSON.parse(sessionStorage.getItem('nsp-jobgiver-register')) || []; }
+  catch(e) { return []; }
+}
+function saveJobgiverRegister(reg) {
+  sessionStorage.setItem('nsp-jobgiver-register', JSON.stringify(reg));
+}
+function assignJobgiverId() {
+  const reg = getJobgiverRegister();
+  let jid;
+  do { jid = generateJobgiverId(); }
+  while (reg.includes(jid));
+  reg.push(jid);
+  saveJobgiverRegister(reg);
+  sessionStorage.setItem('nsp-gid', jid);
+  return jid;
+}
+function completeIndividualJobgiverReg() {
+  const jid = assignJobgiverId();
+  showScreen('s-iesuccess', true, 'in', function() {
+    const el = document.getElementById('jgid-val');
+    if (el) el.textContent = jid;
+  });
+}
+function openJobgiverTypeSheet() {
+  document.getElementById('jgtype-overlay').classList.add('on');
+  document.getElementById('jgtype-sheet').classList.add('on');
+}
+function closeJobgiverTypeSheet() {
+  document.getElementById('jgtype-overlay').classList.remove('on');
+  document.getElementById('jgtype-sheet').classList.remove('on');
+}
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('on');
+  clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('on'), 2400);
+}
+function fmtTime(ts) {
+  const d = new Date(ts);
+  return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+}
+function fmtDate(ts) {
+  return new Date(ts).toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
+}
+function doLogin(role) {
+  if (role === 'worker') {
+    const raw = (document.getElementById('w-eid').value || '').replace(/[\s-]/g, '');
+    if (raw.length !== 16 || !/^\d{16}$/.test(raw)) {
+      toast('Enter a valid 16-digit employee number');
+      return;
+    }
+    sessionStorage.setItem('nsp-eid', raw);
+  }
+  const btnId = role === 'jobgiver' ? 'ebtn' : 'wbtn';
+  const btn = document.getElementById(btnId);
+  const orig = btn.innerHTML;
+  btn.innerHTML = '<i class="ti ti-loader-2" style="font-size:18px;animation:spin .8s linear infinite;"></i> Signing in…';
+  btn.disabled = true;
+  setTimeout(() => {
+    btn.innerHTML = orig; btn.disabled = false;
+    currentRole = role;
+    resetTo(role === 'jobgiver' ? 's-home-jobgiver' : 's-home-worker');
+    renderHome();
+  }, 1000);
+}
+function togglePwd(inputId, eyeEl) {
+  const inp = document.getElementById(inputId);
+  inp.type = inp.type === 'password' ? 'text' : 'password';
+  eyeEl.className = inp.type === 'password' ? 'ti ti-eye ieye' : 'ti ti-eye-off ieye';
+}
+function signOut() {
+  sessionStorage.removeItem('nsp-jobs');
+  currentRole = null;
+  resetTo('s-splash');
+}
+function aadhaarInp(el, idx) {
+  el.value = el.value.replace(/\D/g, '');
+  if (el.value.length === 4 && idx < 2) {
+    const boxes = el.closest('.aarow').querySelectorAll('.aabox');
+    if (boxes[idx+1]) boxes[idx+1].focus();
+  }
+  const full = Array.from(el.closest('.aarow').querySelectorAll('.aabox')).map(b=>b.value).join('');
+  const h = document.getElementById('aadhaar-full');
+  if (h) h.value = full;
+  return true;
+}
+function aadhaarKD(el, e) {
+  if (e.key==='Backspace' && el.value.length===0) {
+    const boxes = Array.from(el.closest('.aarow').querySelectorAll('.aabox'));
+    const idx = boxes.indexOf(el);
+    if (idx>0) { boxes[idx-1].focus(); boxes[idx-1].select(); }
+  }
+  return true;
+}
+function renderHome() {
+  if (currentRole === 'worker') renderWorkerHome();
+  else renderJobgiverHome();
+}
+function renderWorkerHome() {
+  const myJobs = JOBS.filter(j => j.workerId === 'EMP-7832');
+  const invites = myJobs.filter(j => j.status === 'invited');
+  const active = myJobs.filter(j => j.status === 'active');
+  const inProgress = myJobs.filter(j => j.status === 'in-progress');
+  const completed = myJobs.filter(j => j.status === 'completed');
+  const cancelled = myJobs.filter(j => j.status === 'cancelled');
+  const escalated = myJobs.filter(j => j.status === 'escalated');
+  const totalActive = active.length + inProgress.length;
+  const container = document.querySelector('#frame .scroll');
+  if (!container) return;
+  let html = '';
+  if (invites.length) {
+    html += '<div class="catwrap" style="padding-bottom:4px;"><div class="catlbl" style="display:flex;align-items:center;justify-content:space-between;"><span>Active Invites</span><span class="pill p-blue">'+invites.length+' pending</span></div>';
+    invites.forEach(j => {
+      html += '<div class="inv-card"><div style="display:flex;align-items:center;gap:11px;margin-bottom:10px;"><div class="jav" style="width:40px;height:40px;background:var(--purple-light);color:var(--purple);font-size:14px;border-radius:11px;flex-shrink:0;display:flex;align-items:center;justify-content:center;">'+j.company[0]+'</div><div style="flex:1;min-width:0;"><div style="font-size:14px;font-weight:600;color:var(--t1);">'+j.company+'</div><div style="font-size:12px;color:var(--t2);margin-top:1px;">'+j.position+' · ₹ '+j.salary.toLocaleString('en-IN')+'/mo</div></div><div class="inv-timer"><i class="ti ti-clock" style="font-size:13px;"></i><span class="jt-count" data-secs="171130">47:32:10</span></div></div><div style="display:flex;gap:8px;"><button class="inv-btn inv-reject" onclick="tokOpen(3,\''+j.id+'\')"><i class="ti ti-x"></i> Reject</button><button class="inv-btn inv-accept" onclick="tokOpen(2,\''+j.id+'\')"><i class="ti ti-check"></i> Accept</button></div></div>';
+    });
+    html += '</div>';
+  }
+  html += '<div class="catwrap"><div class="catlbl">My Jobs</div>';
+  const cats = [
+    { label:'All Jobs', icon:'briefcase', color:'blue-light', count:totalActive, badge:0, filter:'all' },
+    { label:'Active', icon:'circle-filled', color:'green-light', count:active.length, badge:active.filter(j=>j.tokens.some(t=>t.from!=='worker')).length, filter:'active' },
+    { label:'In Progress', icon:'trending-up', color:'blue-light', count:inProgress.length, badge:inProgress.filter(j=>j.tokens.some(t=>t.from!=='worker')).length, filter:'in-progress' },
+    { label:'Completed', icon:'circle-check', color:'green-light', count:completed.length, badge:0, filter:'completed' },
+    { label:'Cancelled', icon:'ban', color:'red-light', count:cancelled.length, badge:0, filter:'cancelled' },
+    { label:'Escalated', icon:'alarm', color:'amber-light', count:escalated.length, badge:0, filter:'escalated' }
+  ];
+  cats.forEach(c => {
+    const badgeHtml = c.badge ? '<div class="cbdg" style="background:var(--blue);">'+c.badge+'</div>' : '';
+    html += '<div class="cati" onclick="showWorkerJobs(\''+c.filter+'\')"><div class="ciw" style="background:var(--'+c.color+');"><i class="ti ti-'+c.icon+'" style="color:var(--blue);"></i></div><div style="flex:1;"><div class="cname">'+c.label+'</div><div class="csub">'+c.count+' jobs</div></div>'+badgeHtml+'<i class="ti ti-chevron-right" style="color:var(--t3);font-size:18px;margin-left:8px;"></i></div>';
+  });
+  html += '</div>';
+  container.innerHTML = html;
+}
+function showWorkerJobs(filter) {
+  const myJobs = JOBS.filter(j => j.workerId === 'EMP-7832');
+  const list = filter === 'all' ? myJobs.filter(j=>j.status!=='invited') : myJobs.filter(j => j.status === filter);
+  const container = document.querySelector('#frame .scroll');
+  if (!container) return;
+  const labels = { all:'All Jobs', active:'Active', 'in-progress':'In Progress', completed:'Completed', cancelled:'Cancelled', escalated:'Escalated' };
+  let html = '<div class="catwrap"><div class="catlbl" style="display:flex;align-items:center;gap:8px;"><button class="sbtn" onclick="renderWorkerHome()" style="background:none;border:none;padding:0;cursor:pointer;"><i class="ti ti-arrow-left" style="font-size:18px;color:var(--blue);"></i></button>'+labels[filter]+' <span style="font-weight:400;font-size:12px;color:var(--t3);">('+list.length+')</span></div>';
+  list.forEach(j => {
+    const lastTok = j.tokens[j.tokens.length-1];
+    const lastLabel = lastTok ? '# '+lastTok.label : '';
+    const pCls = j.status==='active'?'p-grn':j.status==='in-progress'?'p-amb':j.status==='completed'?'p-blue':j.status==='cancelled'?'p-red':'p-purple';
+    html += '<div class="cati" onclick="openChat(\''+j.id+'\')"><div class="ciw" style="background:var(--blue-light);"><i class="ti ti-briefcase" style="color:var(--blue);"></i></div><div style="flex:1;min-width:0;"><div class="cname">'+j.company+'</div><div class="csub" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">'+j.position+' · ₹ '+j.salary.toLocaleString('en-IN')+'/mo</div><div style="font-size:11px;color:var(--t3);margin-top:2px;">'+j.id+' · '+lastLabel+'</div></div><span class="pill '+pCls+'" style="margin-right:6px;">'+j.status+'</span><i class="ti ti-chevron-right" style="color:var(--t3);font-size:18px;"></i></div>';
+  });
+  if (!list.length) html += '<div style="text-align:center;padding:32px 0;color:var(--t3);font-size:14px;">No '+labels[filter].toLowerCase()+' jobs.</div>';
+  html += '</div>';
+  container.innerHTML = html;
+}
+function renderJobgiverHome() {
+  const myJobs = JOBS.filter(j => j.company === 'Murugappan Construction Co.');
+  const invites = myJobs.filter(j => j.status === 'invited');
+  const active = myJobs.filter(j => j.status === 'active');
+  const inProgress = myJobs.filter(j => j.status === 'in-progress');
+  const completed = myJobs.filter(j => j.status === 'completed');
+  const cancelled = myJobs.filter(j => j.status === 'cancelled');
+  const escalated = myJobs.filter(j => j.status === 'escalated');
+  const totalActive = active.length + inProgress.length;
+  const container = document.querySelector('#frame .scroll');
+  if (!container) return;
+  let html = '<div class="catwrap" style="padding-bottom:4px;"><div class="catlbl" style="display:flex;align-items:center;justify-content:space-between;"><span>Active Invites</span><button class="inv-new-btn" onclick="openInviteSheet()"><i class="ti ti-plus"></i> Invite</button></div>';
+  invites.forEach(j => {
+    html += '<div class="inv-card"><div style="display:flex;align-items:center;gap:11px;"><div class="jav" style="width:40px;height:40px;background:var(--blue-light);color:var(--blue);font-size:14px;border-radius:11px;flex-shrink:0;">'+j.worker[0]+'</div><div style="flex:1;min-width:0;"><div style="font-size:14px;font-weight:600;">'+j.worker+'</div><div style="font-size:12px;color:var(--t2);margin-top:1px;">'+j.position+' · ₹ '+j.salary.toLocaleString('en-IN')+'/mo · '+j.id+'</div></div><div class="inv-timer inv-timer-urgent"><i class="ti ti-clock" style="font-size:13px;"></i><span>23:14:42</span></div></div><div class="inv-meta" style="font-size:11px;color:var(--t3);margin-top:8px;">Awaiting worker response</div></div>';
+  });
+  if (!invites.length) html += '<div style="text-align:center;padding:32px 0;color:var(--t3);font-size:14px;">No active invites. Click Invite to send an offer.</div>';
+  html += '</div><div class="catwrap"><div class="catlbl">Posted Jobs</div>';
+  const cats = [
+    { label:'All Jobs', icon:'briefcase', color:'purple-light', count:myJobs.length, badge:0, filter:'all' },
+    { label:'Active', icon:'circle-filled', color:'green-light', count:active.length, badge:active.filter(j=>j.tokens.some(t=>t.from!=='jobgiver')).length, filter:'active' },
+    { label:'In Progress', icon:'trending-up', color:'purple-light', count:inProgress.length, badge:inProgress.filter(j=>j.tokens.some(t=>t.from!=='jobgiver')).length, filter:'in-progress' },
+    { label:'Completed', icon:'circle-check', color:'green-light', count:completed.length, badge:0, filter:'completed' },
+    { label:'Cancelled', icon:'ban', color:'red-light', count:cancelled.length, badge:0, filter:'cancelled' },
+    { label:'Escalated', icon:'alarm', color:'amber-light', count:escalated.length, badge:0, filter:'escalated' }
+  ];
+  cats.forEach(c => {
+    const badgeHtml = c.badge ? '<div class="cbdg" style="background:var(--purple);">'+c.badge+'</div>' : '';
+    html += '<div class="cati" onclick="showJobgiverJobs(\''+c.filter+'\')"><div class="ciw" style="background:var(--'+c.color+');"><i class="ti ti-'+c.icon+'" style="color:var(--purple);"></i></div><div style="flex:1;"><div class="cname">'+c.label+'</div><div class="csub">'+c.count+' jobs</div></div>'+badgeHtml+'<i class="ti ti-chevron-right" style="color:var(--t3);font-size:18px;margin-left:8px;"></i></div>';
+  });
+  html += '</div>';
+  container.innerHTML = html;
+}
+function showJobgiverJobs(filter) {
+  const myJobs = JOBS.filter(j => j.company === 'Murugappan Construction Co.');
+  const list = filter === 'all' ? myJobs : myJobs.filter(j => j.status === filter);
+  const container = document.querySelector('#frame .scroll');
+  if (!container) return;
+  const labels = { all:'All Jobs', active:'Active', 'in-progress':'In Progress', completed:'Completed', cancelled:'Cancelled', escalated:'Escalated' };
+  let html = '<div class="catwrap"><div class="catlbl" style="display:flex;align-items:center;gap:8px;"><button class="sbtn" onclick="renderJobgiverHome()" style="background:none;border:none;padding:0;cursor:pointer;"><i class="ti ti-arrow-left" style="font-size:18px;color:var(--purple);"></i></button>'+labels[filter]+' <span style="font-weight:400;font-size:12px;color:var(--t3);">('+list.length+')</span></div>';
+  list.forEach(j => {
+    const lastTok = j.tokens[j.tokens.length-1];
+    const lastLabel = lastTok ? '# '+lastTok.label : '';
+    const pCls = j.status==='active'?'p-grn':j.status==='in-progress'?'p-amb':j.status==='completed'?'p-blue':j.status==='cancelled'?'p-red':'p-purple';
+    html += '<div class="cati" onclick="openChat(\''+j.id+'\')"><div class="ciw" style="background:var(--purple-light);"><i class="ti ti-briefcase" style="color:var(--purple);"></i></div><div style="flex:1;min-width:0;"><div class="cname">'+j.worker+'</div><div class="csub" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">'+j.position+' · ₹ '+j.salary.toLocaleString('en-IN')+'/mo</div><div style="font-size:11px;color:var(--t3);margin-top:2px;">'+j.id+' · '+lastLabel+'</div></div><span class="pill '+pCls+'" style="margin-right:6px;">'+j.status+'</span><i class="ti ti-chevron-right" style="color:var(--t3);font-size:18px;"></i></div>';
+  });
+  if (!list.length) html += '<div style="text-align:center;padding:32px 0;color:var(--t3);font-size:14px;">No '+labels[filter].toLowerCase()+' jobs.</div>';
+  html += '</div>';
+  container.innerHTML = html;
+}
+let tokJobId = null;
+let tokType = null;
+const TOK_FORMS = {
+  2: {
+    icon:'circle-check', color:'var(--green-dark)', bg:'var(--green-light)',
+    title:'Accept Job Offer', sub:'2 · Confirm and bind a received offer',
+    desc:'Confirm your acceptance of the job offer. This creates a binding employment contract.',
+    fields:[
+      {type:'textarea',id:'tok-note',label:'Note (optional)',placeholder:'e.g. I accept the terms as stated.',value:'I accept the terms as stated.'}
+    ],
+    submit:function(jobId,vals){
+      const job = JOBS.find(j=>j.id===jobId);
+      if (!job) return;
+      job.tokens.push({id:2,label:'Accept Job Offer',from:'worker',ts:Date.now(),data:{response:'Accepted',note:vals['tok-note']||'Accepted.'}});
+      job.status = 'active';
+      toast('✓ Offer accepted! Contract is now binding.');
+    }
+  },
+  3: {
+    icon:'x', color:'var(--red)', bg:'var(--red-light)',
+    title:'Reject Job Offer', sub:'3 · Decline a received offer',
+    desc:'Decline this job offer. No contract will be formed.',
+    fields:[
+      {type:'textarea',id:'tok-note',label:'Reason (optional)',placeholder:'e.g. Salary expectation mismatch'}
+    ],
+    submit:function(jobId,vals){
+      const idx = JOBS.findIndex(j=>j.id===jobId);
+      if (idx===-1) return;
+      JOBS.splice(idx,1);
+      toast('✕ Offer rejected and removed.');
+    }
+  },
+  4: {
+    icon:'calendar-check', color:'var(--green-dark)', bg:'var(--green-light)',
+    title:'Allow to Start', sub:'4 · Confirm start date clearance',
+    desc:'Authorise the worker to commence work per the Factories Act 1948.',
+    fields:[
+      {type:'text',id:'tok-date',label:'Start Date',placeholder:'e.g. 01 Jul 2025',value:'01 Jul 2025'},
+      {type:'text',id:'tok-note',label:'Note to worker',placeholder:'e.g. Report to Site Manager',value:'Report to Site Manager — Gate 2'}
+    ],
+    submit:function(jobId,vals){
+      const job = JOBS.find(j=>j.id===jobId);
+      if (!job) return;
+      job.tokens.push({id:4,label:'Allow to Start',from:'jobgiver',ts:Date.now(),data:{scheduled:vals['tok-date']||'Confirmed',confirmed:'Approved',note:vals['tok-note']||''}});
+      job.status = 'active';
+      toast('✓ Worker authorised to start.');
+    }
+  },
+  5: {
+    icon:'map-pin', color:'var(--blue)', bg:'var(--blue-light)',
+    title:'Site Check-In', sub:'5 · Confirm presence on site',
+    desc:'Confirm your physical presence at the work site. GPS location is recorded.',
+    fields:[
+      {type:'text',id:'tok-location',label:'Location',placeholder:'e.g. Gate 2, Ambattur',value:'Gate 2, Ambattur'},
+      {type:'text',id:'tok-note',label:'Note',placeholder:'e.g. Reporting for duty'}
+    ],
+    submit:function(jobId,vals){
+      const job = JOBS.find(j=>j.id===jobId);
+      if (!job) return;
+      const now = new Date();
+      const checkin = now.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'})+', '+String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+      job.tokens.push({id:5,label:'Site Check-In',from:'worker',ts:Date.now(),data:{'check-in':checkin,location:vals['tok-location']||'Confirmed'}});
+      job.status = 'in-progress';
+      toast('✓ Check-in recorded at '+checkin);
+    }
+  },
+  6: {
+    icon:'player-skip-forward', color:'var(--green-dark)', bg:'var(--green-light)',
+    title:'Rolling Job Process', sub:'6 · Advance job to next stage',
+    desc:'Advance the job workflow to the next stage.',
+    fields:[
+      {type:'select',id:'tok-stage',label:'Advance to',options:['In Progress','Review','Completed'],value:'In Progress'},
+      {type:'textarea',id:'tok-note',label:'Note',placeholder:'e.g. Stage 1 complete'}
+    ],
+    submit:function(jobId,vals){
+      const job = JOBS.find(j=>j.id===jobId);
+      if (!job) return;
+      const stage = vals['tok-stage']||'In Progress';
+      job.tokens.push({id:6,label:'Rolling Job Process',from:'worker',ts:Date.now(),data:{stage:stage,note:vals['tok-note']||''}});
+      job.status = stage==='Completed' ? 'completed' : 'in-progress';
+      toast('✓ Job advanced to: '+stage);
+    }
+  },
+  9: {
+    icon:'file-check', color:'var(--green-dark)', bg:'var(--green-light)',
+    title:'Mark Work Complete', sub:'9 · Submit work completion',
+    desc:'Submit that the work for this job is complete and ready for review.',
+    fields:[
+      {type:'textarea',id:'tok-note',label:'Completion note',placeholder:'e.g. All tasks completed as per scope',value:'All tasks completed as per scope.'}
+    ],
+    submit:function(jobId,vals){
+      const job = JOBS.find(j=>j.id===jobId);
+      if (!job) return;
+      job.tokens.push({id:9,label:'Mark Work Done',from:'worker',ts:Date.now(),data:{note:vals['tok-note']||'Work completed.'}});
+      job.status = 'completed';
+      toast('✓ Work marked complete! Pending employer review.');
+    }
+  },
+  7: {
+    icon:'player-stop', color:'var(--red)', bg:'var(--red-light)',
+    title:'Refuse to Continue', sub:'7 · Worker refuses job',
+    desc:'Refuse to continue working on this job. This will cancel the contract.',
+    fields:[
+      {type:'select',id:'tok-reason',label:'Reason',options:['Safety concern','Health issue','Payment issue','Working conditions','Personal reasons','Other'],value:'Payment issue'},
+      {type:'textarea',id:'tok-note',label:'Details',placeholder:'Explain your reason'}
+    ],
+    submit:function(jobId,vals){
+      const job = JOBS.find(j=>j.id===jobId);
+      if (!job) return;
+      job.tokens.push({id:7,label:'Refuse to Continue',from:'worker',ts:Date.now(),data:{reason:vals['tok-reason']||'Other',note:vals['tok-note']||''}});
+      job.status = 'cancelled';
+      toast('✕ You have refused to continue this job.');
+    }
+  },
+  10: {
+    icon:'coin', color:'var(--green-dark)', bg:'var(--green-light)',
+    title:'Work Completion Accepted', sub:'10 · Employer accepts completion',
+    desc:'Accept the completed work. This records the employer\'s confirmation on the national register.',
+    fields:[
+      {type:'textarea',id:'tok-note',label:'Note',placeholder:'e.g. All work completed as per scope',value:'Work completed and accepted.'}
+    ],
+    submit:function(jobId,vals){
+      const job = JOBS.find(j=>j.id===jobId);
+      if (!job) return;
+      job.tokens.push({id:10,label:'Work Completion Accepted',from:'jobgiver',ts:Date.now(),data:{note:vals['tok-note']||'Work accepted.'}});
+      toast('✓ Work completion accepted.');
+    }
+  },
+  8: {
+    icon:'file-off', color:'var(--red)', bg:'var(--red-light)',
+    title:'Terminate Contract', sub:'8 · End employment contract',
+    desc:'Terminate the employment contract. This is a permanent action recorded on the national register.',
+    fields:[
+      {type:'select',id:'tok-reason',label:'Reason',options:['Mutual agreement','Completion of work','Worker resignation','Performance issue','Contract breach','Other'],value:'Mutual agreement'},
+      {type:'textarea',id:'tok-note',label:'Details',placeholder:'e.g. Contract terminated by mutual consent.'}
+    ],
+    submit:function(jobId,vals){
+      const job = JOBS.find(j=>j.id===jobId);
+      if (!job) return;
+      job.tokens.push({id:8,label:'Terminate Contract',from:'jobgiver',ts:Date.now(),data:{reason:vals['tok-reason']||'Mutual agreement',note:vals['tok-note']||''}});
+      job.status = 'cancelled';
+      toast('✓ Contract terminated.');
+    }
+  },
+  11: {
+    icon:'hammer', color:'var(--green-dark)', bg:'var(--green-light)',
+    title:'Raise QAC Complaint', sub:'File a quality complaint',
+    desc:'Raise a quality assurance complaint against the work completed.',
+    fields:[
+      {type:'select',id:'tok-severity',label:'Severity',options:['Minor','Major','Critical'],value:'Major'},
+      {type:'textarea',id:'tok-note',label:'Description',placeholder:'Describe the quality issue'}
+    ],
+    submit:function(jobId,vals){
+      const job = JOBS.find(j=>j.id===jobId);
+      if (!job) return;
+      job.tokens.push({id:11,label:'Raise QAC Complaint',from:'jobgiver',ts:Date.now(),data:{severity:vals['tok-severity']||'Major',note:vals['tok-note']||''}});
+      job.status = 'escalated';
+      toast('⚠ QAC complaint raised.');
+    }
+  },
+  12: {
+    icon:'hammer', color:'var(--red)', bg:'var(--red-light)',
+    title:'Challenge QAC Complaint', sub:'Worker challenges complaint',
+    desc:'Challenge the quality assurance complaint filed against you.',
+    fields:[
+      {type:'textarea',id:'tok-note',label:'Your response',placeholder:'Explain why the complaint is incorrect'}
+    ],
+    submit:function(jobId,vals){
+      const job = JOBS.find(j=>j.id===jobId);
+      if (!job) return;
+      job.tokens.push({id:12,label:'Challenge QAC Complaint',from:'worker',ts:Date.now(),data:{response:vals['tok-note']||''}});
+      job.status = 'active';
+      toast('✓ Complaint challenged.');
+    }
+  },
+  13: {
+    icon:'refresh', color:'var(--red)', bg:'var(--red-light)',
+    title:'Request Redo Permission', sub:'Worker requests redo',
+    desc:'Request permission from the employer to redo the work.',
+    fields:[
+      {type:'textarea',id:'tok-note',label:'Reason',placeholder:'Explain why redo is needed'}
+    ],
+    submit:function(jobId,vals){
+      const job = JOBS.find(j=>j.id===jobId);
+      if (!job) return;
+      job.tokens.push({id:13,label:'Request Redo Permission',from:'worker',ts:Date.now(),data:{reason:vals['tok-note']||''}});
+      toast('✓ Redo permission requested.');
+    }
+  },
+  14: {
+    icon:'file-redo', color:'var(--green-dark)', bg:'var(--green-light)',
+    title:'Issue Redo Offer', sub:'Employer issues revised offer',
+    desc:'Issue a new offer with revised conditions for the redo.',
+    fields:[
+      {type:'textarea',id:'tok-note',label:'Revised terms',placeholder:'Describe the revised conditions',value:'Redo with revised scope and timeline.'}
+    ],
+    submit:function(jobId,vals){
+      const job = JOBS.find(j=>j.id===jobId);
+      if (!job) return;
+      job.tokens.push({id:14,label:'Issue Redo Offer',from:'jobgiver',ts:Date.now(),data:{terms:vals['tok-note']||''}});
+      toast('✓ Redo offer issued.');
+    }
+  },
+  15: {
+    icon:'circle-check', color:'var(--red)', bg:'var(--red-light)',
+    title:'Redo Offer Accepted', sub:'Worker accepts redo offer',
+    desc:'Accept the revised redo offer from the employer.',
+    fields:[
+      {type:'textarea',id:'tok-note',label:'Note (optional)',placeholder:'e.g. I accept the revised terms'}
+    ],
+    submit:function(jobId,vals){
+      const job = JOBS.find(j=>j.id===jobId);
+      if (!job) return;
+      job.tokens.push({id:15,label:'Redo Offer Accepted',from:'worker',ts:Date.now(),data:{note:vals['tok-note']||'Accepted.'}});
+      job.status = 'active';
+      toast('✓ Redo offer accepted.');
+    }
+  },
+  16: {
+    icon:'x', color:'var(--red)', bg:'var(--red-light)',
+    title:'Redo Offer Rejected', sub:'Worker rejects redo offer',
+    desc:'Reject the revised redo offer from the employer.',
+    fields:[
+      {type:'textarea',id:'tok-note',label:'Reason',placeholder:'Why are you rejecting?'}
+    ],
+    submit:function(jobId,vals){
+      const job = JOBS.find(j=>j.id===jobId);
+      if (!job) return;
+      job.tokens.push({id:16,label:'Redo Offer Rejected',from:'worker',ts:Date.now(),data:{reason:vals['tok-note']||''}});
+      toast('✕ Redo offer rejected.');
+    }
+  },
+  17: {
+    icon:'coin', color:'var(--red)', bg:'var(--red-light)',
+    title:'Worker Demand Compensation', sub:'Worker demands compensation',
+    desc:'Demand compensation from the employer for work completed.',
+    fields:[
+      {type:'textarea',id:'tok-note',label:'Reason / Details',placeholder:'Explain why compensation is due'}
+    ],
+    submit:function(jobId,vals){
+      const job = JOBS.find(j=>j.id===jobId);
+      if (!job) return;
+      job.tokens.push({id:17,label:'Worker Demand Compensation',from:'worker',ts:Date.now(),data:{note:vals['tok-note']||'Compensation demanded.'}});
+      toast('✓ Compensation demand raised.');
+    }
+  },
+  18: {
+    icon:'coin', color:'var(--green-dark)', bg:'var(--green-light)',
+    title:'Jobgiver Demand Compensation', sub:'Jobgiver demands compensation',
+    desc:'Demand compensation from the worker for incomplete or poor work.',
+    fields:[
+      {type:'textarea',id:'tok-note',label:'Reason / Details',placeholder:'Explain why compensation is due'}
+    ],
+    submit:function(jobId,vals){
+      const job = JOBS.find(j=>j.id===jobId);
+      if (!job) return;
+      job.tokens.push({id:18,label:'Jobgiver Demand Compensation',from:'jobgiver',ts:Date.now(),data:{note:vals['tok-note']||'Compensation demanded.'}});
+      toast('✓ Compensation demand raised.');
+    }
+  }
+};
+function tokOpen(type, jobId) {
+  tokType = type;
+  tokJobId = jobId || null;
+  const tpl = TOK_FORMS[type];
+  if (!tpl) { toast('Token template not found'); return; }
+  document.getElementById('ts-hdr-icon').innerHTML = '<i class="ti ti-'+tpl.icon+'" style="color:'+tpl.color+';"></i>';
+  document.getElementById('ts-hdr-icon').style.background = tpl.bg;
+  document.getElementById('ts-hdr-title').textContent = tpl.title;
+  document.getElementById('ts-hdr-sub').textContent = tpl.sub;
+  let body = '';
+  if (type===2||type===3) {
+    if (!tokJobId) {
+      const invites = JOBS.filter(j=>j.status==='invited');
+      if (invites.length) {
+        body += '<div class="is-fld"><label>Select Job</label><select id="tok-job-select">';
+        invites.forEach(j => body += '<option value="'+j.id+'">'+j.id+' — '+j.company+' ('+j.position+')</option>');
+        body += '</select></div>';
+      } else {
+        body += '<div class="ib ib-amb" style="margin-bottom:12px;"><i class="ti ti-info-circle"></i><div><div class="t">No pending invites</div><div class="d">You have no job offers waiting for your response.</div></div></div>';
+      }
+    }
+  } else if (!tokJobId) {
+    let eligible = [];
+    if (type===4) eligible = JOBS.filter(j=>j.status==='active');
+    else if (type===5||type===6||type===9||type===7) eligible = JOBS.filter(j=>j.workerId==='EMP-7832'&&(j.status==='active'||j.status==='in-progress'));
+    else eligible = JOBS.filter(j=>j.status==='active'||j.status==='in-progress');
+    if (eligible.length) {
+      body += '<div class="is-fld"><label>Select Job</label><select id="tok-job-select">';
+      eligible.forEach(j => {
+        const label = type===2||type===3 ? j.company+' ('+j.position+')' : j.id+' — '+j.company+' › '+j.worker;
+        body += '<option value="'+j.id+'">'+label+'</option>';
+      });
+      body += '</select></div>';
+    } else {
+      body += '<div class="ib ib-amb" style="margin-bottom:12px;"><i class="ti ti-info-circle"></i><div><div class="t">No eligible jobs</div><div class="d">There are no jobs in the required status for this token type.</div></div></div>';
+    }
+  }
+  body += '<div class="is-token"><div class="is-token-tag"><span class="is-token-tid">#'+type+'</span><span class="is-token-type">'+tpl.title+'</span></div>';
+  body += '<div class="is-token-desc">'+tpl.desc+'</div></div>';
+  tpl.fields.forEach(f => {
+    if (f.type === 'textarea') {
+      body += '<div class="is-fld"><label>'+f.label+'</label><textarea id="'+f.id+'" placeholder="'+f.placeholder+'" style="width:100%;padding:11px 14px;border-radius:var(--rs);border:1.5px solid var(--border);font-size:14px;outline:none;resize:vertical;min-height:60px;font-family:inherit;">'+(f.value||'')+'</textarea></div>';
+    } else if (f.type === 'select') {
+      body += '<div class="is-fld"><label>'+f.label+'</label><select id="'+f.id+'">';
+      f.options.forEach(o => body += '<option value="'+o+'"'+(o===f.value?' selected':'')+'>'+o+'</option>');
+      body += '</select></div>';
+    } else {
+      body += '<div class="is-fld"><label>'+f.label+'</label><input type="text" id="'+f.id+'" placeholder="'+f.placeholder+'" value="'+(f.value||'')+'"></div>';
+    }
+  });
+  document.getElementById('ts-body').innerHTML = body;
+  document.getElementById('ts-submit-label').textContent = tpl.sub.split('·')[0] || 'Submit';
+  document.getElementById('tok-overlay').classList.add('on');
+  document.getElementById('tok-sheet').classList.add('on');
+}
+function tokClose() {
+  document.getElementById('tok-overlay').classList.remove('on');
+  document.getElementById('tok-sheet').classList.remove('on');
+}
+function tokSubmit() {
+  const tpl = TOK_FORMS[tokType];
+  if (!tpl) return;
+  let jobId = tokJobId;
+  if (!jobId) {
+    const sel = document.getElementById('tok-job-select');
+    if (!sel) { toast('Select a job first'); return; }
+    jobId = sel.value;
+  }
+  const vals = {};
+  tpl.fields.forEach(f => {
+    const el = document.getElementById(f.id);
+    if (el) vals[f.id] = el.value;
+  });
+  tpl.submit(jobId, vals);
+  tokClose();
+  renderHome();
+  if (tokJobId) openThread(jobId, true);
+}
+function openThread(jobId, dontPush) {
+  const job = JOBS.find(j => j.id === jobId);
+  if (!job) { toast('Job not found'); return; }
+  const frame = document.getElementById('frame');
+  const tpl = document.getElementById('s-thread');
+  if (!tpl) { toast('Thread template missing'); return; }
+  frame.innerHTML = tpl.innerHTML;
+  if (!dontPush && screenActive) hist.push(screenActive);
+  screenActive = 's-thread';
+  const isE = currentRole === 'jobgiver';
+  const cls = isE ? 'hdr-e' : 'hdr-w';
+  document.getElementById('th-hdr').className = 'hdr '+cls;
+  document.getElementById('th-back').onclick = function() {
+    var homeId = 's-home-'+(isE?'jobgiver':'worker');
+    tabTo(homeId);
+    renderHome();
+  };
+  document.getElementById('th-title').textContent = job.company;
+  document.getElementById('th-sub').textContent = job.id+' · '+job.worker;
+  const body = document.getElementById('th-body');
+  let lastDate = '';
+  let html = '';
+  job.tokens.forEach(t => {
+    const d = fmtDate(t.ts);
+    if (d !== lastDate) { html += '<div class="dchip"><span>'+d+'</span></div>'; lastDate = d; }
+    const side = t.from === 'worker' ? 'b-s' : 'b-r';
+    html += '<div class="bub '+side+'"><div class="btag"><span class="btid">#'+t.id+'</span><span class="bttype">'+t.label+'</span></div>';
+    if (t.data) {
+      html += '<div class="bflds">';
+      Object.keys(t.data).forEach(k => {
+        html += '<div class="bf"><span class="bfl">'+k.charAt(0).toUpperCase()+k.slice(1)+'</span><span class="bfv">'+t.data[k]+'</span></div>';
+      });
+      html += '</div>';
+    }
+    html += '<div class="btime">'+fmtTime(t.ts)+(t.from==='worker'?' <i class="ti ti-checks" style="font-size:12px;"></i>':'')+'</div></div>';
+  });
+  body.innerHTML = html;
+  body.scrollTop = body.scrollHeight;
+  const isJobGiver = currentRole === 'jobgiver';
+  let acts = '<div class="acthint">Use the chat to issue the next token</div>';
+  if (!acts) acts += '<div style="text-align:center;color:var(--t3);font-size:13px;padding:12px 0;">No actions available for this job status.</div>';
+  document.getElementById('th-actions').innerHTML = acts;
+}
+function openLogoutSheet(role) {
+  currentRole = role;
+  const isWorker = role === 'worker';
+  const color = isWorker ? 'var(--blue)' : 'var(--purple)';
+  const av = document.getElementById('ls-av');
+  av.textContent = isWorker ? 'R' : 'M'; av.style.background = color;
+  document.getElementById('ls-name').textContent = isWorker ? 'Ramesh Kumar' : 'Murugappan Construction Co.';
+  document.getElementById('ls-id').textContent = isWorker ? fmtEID(getEID()) : 'GSTIN-33AABCM1234F1Z5';
+  document.getElementById('ls-prof-icon').style.color = color;
+  document.getElementById('ls-notif-icon').style.color = color;
+  document.getElementById('logout-sheet-overlay').classList.add('on');
+  document.getElementById('logout-sheet').classList.add('on');
+}
+function closeLogoutSheet() {
+  document.getElementById('logout-sheet-overlay').classList.remove('on');
+  document.getElementById('logout-sheet').classList.remove('on');
+}
+function fmtTimer(s) {
+  if (s <= 0) return '00:00:00';
+  const h = Math.floor(s/3600), m = Math.floor((s%3600)/60), sec = s%60;
+  return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`;
+}
+function tickTimers() {
+  document.querySelectorAll('.jt-count, [id^="inv-t"]').forEach(el => {
+    let s = parseInt(el.dataset.secs||el.getAttribute('data-secs')||0,10);
+    if (isNaN(s)) return;
+    s = Math.max(0, s-1);
+    el.dataset.secs = s; el.textContent = fmtTimer(s);
+    const wrap = el.closest('.inv-timer, .jcard-timer');
+    if (wrap) {
+      if (s<10800) wrap.classList.add('inv-timer-urgent','jcard-timer-urgent');
+      else wrap.classList.remove('inv-timer-urgent','jcard-timer-urgent');
+    }
+  });
+}
+function openChat(jobId) {
+  hist.length = 0;
+  showScreen('s-chat', false, 'in', function(){ initChat(jobId); });
+}
+setInterval(tickTimers, 1000);
+currentRole = null;
+showScreen('s-splash', false, 'in');
+
+const JG_TRANS = {
+  1:[8], 2:[8], 4:[8], 5:[8], 6:[8],
+  7:[8,18], 9:[10,11], 11:[18], 13:[14,18], 17:[18]
+};
+const W_TRANS = {
+  1:[2,3], 4:[5], 5:[6], 6:[7,9], 8:[17], 11:[12,13,17], 14:[15,16,17]
+};
+const TOK_TRANS = {};
+function buildTokTrans() {
+  [JG_TRANS, W_TRANS].forEach(m => {
+    Object.keys(m).forEach(k => {
+      if (!TOK_TRANS[k]) TOK_TRANS[k] = [];
+      m[k].forEach(n => { if (!TOK_TRANS[k].includes(n)) TOK_TRANS[k].push(n); });
+    });
+  });
+}
+buildTokTrans();
+let chatJobId = null;
+const ACTION_RULES = {
+  1: { roles: ['jobgiver'] },
+  2: { roles: ['worker'] },
+  3: { roles: ['worker'] },
+  4: { roles: ['jobgiver'] },
+  5: { roles: ['worker'] },
+  6: { roles: ['worker'] },
+  7: { roles: ['worker'] },
+  8: { roles: ['jobgiver'] },
+  9: { roles: ['worker'] },
+  10: { roles: ['jobgiver'] },
+  11: { roles: ['jobgiver'] },
+  12: { roles: ['worker'] },
+  13: { roles: ['worker'] },
+  14: { roles: ['jobgiver'] },
+  15: { roles: ['worker'] },
+  16: { roles: ['worker'] },
+  17: { roles: ['worker'] },
+  18: { roles: ['jobgiver'] },
+};
+function getRoleTrans(role) {
+  return role === 'jobgiver' ? JG_TRANS : W_TRANS;
+}
+function getValidNextNums(job, role) {
+  if (!job || !job.tokens.length) return role === 'jobgiver' ? [1,4] : [];
+  const last = job.tokens[job.tokens.length - 1];
+  const map = role ? getRoleTrans(role) : TOK_TRANS;
+  return map[last.id] || [];
+}
+function getAllowedActions(job, userRole) {
+  return getValidNextNums(job, userRole);
+}
+function renderTokenOption(num) {
+  const t = TOKENS.find(t => t.n === num);
+  if (!t) return '';
+  const isG = t.role === 'jobgiver';
+  const bg = isG ? 'var(--green-light)' : 'var(--red-light)';
+  const bc = isG ? 'var(--green)' : 'var(--red)';
+  const tc = isG ? 'var(--green-dark)' : 'var(--red)';
+  return '<div class="chat-opt" style="--bg:'+bg+';border-color:'+bc+';color:'+tc+';" onclick="chatSendNum('+num+')"><span class="num">'+num+'</span>'+t.name+'</div>';
+}
+function updateChatHint() {
+  const bar = document.getElementById('chat-options');
+  if (!bar) return;
+  const userRole = (currentRole||'worker') === 'jobgiver' ? 'jobgiver' : 'worker';
+  const job = JOBS.find(j => j.id === chatJobId);
+  const allowed = getAllowedActions(job, userRole);
+  bar.innerHTML = allowed.length ? allowed.map(renderTokenOption).join('') : '';
+}
+function initChat(selectJobId) {
+  screenActive = 's-chat';
+  const isG = (currentRole||'worker') === 'jobgiver';
+  const rl = document.getElementById('chat-role-label');
+  if (rl) rl.textContent = isG ? 'Employer' : 'Worker';
+  populateJobSelector();
+  const sel = document.getElementById('chat-job-select');
+  chatJobId = null;
+  if (sel && sel.options.length > 0) {
+    if (selectJobId) {
+      for (let i = 0; i < sel.options.length; i++) {
+        if (sel.options[i].value === selectJobId) {
+          sel.value = selectJobId;
+          chatJobId = selectJobId;
+          break;
+        }
+      }
+    }
+    if (!chatJobId) {
+      for (let i = 0; i < sel.options.length; i++) {
+        if (sel.options[i].value !== '__invite__') {
+          sel.value = sel.options[i].value;
+          chatJobId = sel.value;
+          break;
+        }
+      }
+    }
+    renderChatThread(chatJobId);
+    updateChatHint();
+  }
+  if (!sel) return;
+  let prevSel = chatJobId;
+  sel.addEventListener('change', function(){
+    if (this.value === '__invite__') {
+      this.value = prevSel || '';
+      openInviteSheet();
+      return;
+    }
+    chatJobId = this.value;
+    prevSel = chatJobId;
+    renderChatThread(chatJobId);
+    updateChatHint();
+  });
+}
+function populateJobSelector() {
+  const sel = document.getElementById('chat-job-select');
+  if (!sel) return;
+  const isG = (currentRole||'worker') === 'jobgiver';
+  sel.innerHTML = '';
+  if (isG) {
+    const opt = document.createElement('option');
+    opt.value = '__invite__'; opt.textContent = '+ New Invite (1)';
+    sel.appendChild(opt);
+  }
+  const jobs = isG ? JOBS.filter(j => j.company === 'Murugappan Construction Co.') : JOBS.filter(j => j.workerId === 'EMP-7832');
+  jobs.forEach(j => {
+    const opt = document.createElement('option');
+    opt.value = j.id;
+    opt.textContent = j.id + ' — ' + j.company + ' (' + j.status + ')';
+    sel.appendChild(opt);
+  });
+}
+function renderChatThread(jobId) {
+  const msgs = document.getElementById('chat-msgs');
+  if (!msgs) return;
+  const job = JOBS.find(j => j.id === jobId);
+  if (!job) { msgs.innerHTML = '<div style="text-align:center;padding:40px;color:var(--t3);font-size:14px;">Select a job to view its thread</div>'; return; }
+  let body = '';
+  let lastDate = '';
+  job.tokens.forEach(t => {
+    const d = fmtDate(t.ts);
+    if (d !== lastDate) { body += '<div class="dchip"><span>'+d+'</span></div>'; lastDate = d; }
+    const side = t.from === 'worker' ? 'b-s' : 'b-r';
+    const refNum = t.id || '';
+    body += '<div class="bub '+side+'"><div class="btag"><span class="btid">'+(refNum?'#'+refNum:t.id)+'</span><span class="bttype">'+t.label+'</span></div>';
+    if (t.data) {
+      body += '<div class="bflds">';
+      Object.keys(t.data).forEach(k => {
+        body += '<div class="bf"><span class="bfl">'+k.charAt(0).toUpperCase()+k.slice(1)+'</span><span class="bfv">'+t.data[k]+'</span></div>';
+      });
+      body += '</div>';
+    }
+    body += '<div class="btime">'+fmtTime(t.ts)+(t.from==='worker'?' <i class="ti ti-checks" style="font-size:12px;"></i>':'')+'</div></div>';
+  });
+  if (!job.tokens.length) body += '<div style="text-align:center;padding:40px;color:var(--t3);font-size:14px;">No tokens yet in this job</div>';
+  msgs.innerHTML = body;
+  msgs.scrollTop = msgs.scrollHeight;
+}
+function chatSendNum(val) {
+  const t = TOKENS.find(t => t.n === val);
+  if (!t) { toast('Token not found'); return; }
+  const userRole = (currentRole||'worker') === 'jobgiver' ? 'jobgiver' : 'worker';
+  const rule = ACTION_RULES[val];
+  if (!rule || !rule.roles.includes(userRole)) {
+    toast('This token is not available for your role'); return;
+  }
+  if (val === 1) {
+    openInviteSheet();
+    return;
+  }
+  if (!chatJobId) { toast('Select a job first'); return; }
+  const job = JOBS.find(j => j.id === chatJobId);
+  if (!job) { toast('Job not found'); return; }
+  const allowed = getAllowedActions(job, userRole);
+  if (allowed.length && !allowed.includes(val)) {
+    toast('Cannot use token '+val+' here.'); return;
+  }
+  tokOpen(val, chatJobId);
+}
+const _origTokSubmit = tokSubmit;
+tokSubmit = function() {
+  const tpl = TOK_FORMS[tokType];
+  if (!tpl) return;
+  let jobId = tokJobId;
+  if (!jobId) {
+    const sel = document.getElementById('tok-job-select');
+    if (!sel) { toast('Select a job first'); return; }
+    jobId = sel.value;
+  }
+  const vals = {};
+  tpl.fields.forEach(f => {
+    const el = document.getElementById(f.id);
+    if (el) vals[f.id] = el.value;
+  });
+  tpl.submit(jobId, vals);
+  saveJobs();
+  tokClose();
+  const inChat = screenActive === 's-chat';
+  if (inChat) {
+    chatJobId = jobId;
+    populateJobSelector();
+    const sel = document.getElementById('chat-job-select');
+    if (sel) sel.value = jobId;
+    renderChatThread(jobId);
+    updateChatHint();
+  } else {
+    renderHome();
+  }
+};
+function openInviteSheet() {
+  document.getElementById('invite-overlay').classList.add('on');
+  document.getElementById('invite-sheet').classList.add('on');
+}
+function closeInviteSheet() {
+  document.getElementById('invite-overlay').classList.remove('on');
+  document.getElementById('invite-sheet').classList.remove('on');
+}
+function sendInviteToken() {
+  const worker = document.getElementById('it-worker-preview').textContent;
+  if (!worker || worker === '—' || worker.includes('_')) { toast('Enter a valid 16-digit Employee ID'); return; }
+  const pos = document.getElementById('it-position-preview').textContent;
+  const sal = document.getElementById('it-salary-preview').textContent;
+  const dt = document.getElementById('it-date-preview').textContent;
+  const dur = document.getElementById('it-duration-preview').textContent;
+  const loc = document.querySelector('#invite-sheet input[placeholder*="Work Location"]')?.value || '—';
+  const jid = 'JOB-2025-'+String(100+JOBS.length+1).slice(-4);
+  const job = {
+    id:jid, company:'Murugappan Construction Co.', worker:'Ramesh Kumar', workerId:worker,
+    position:pos.replace('₹ ','').split('/')[0].trim()||'Worker',
+    salary:parseInt(sal.replace(/[^0-9]/g,''))||30000,
+    location:loc, startDate:dt, duration:dur,
+    status:'invited', tokens:[
+      {id:1,label:'Issue Job Offer',from:'jobgiver',ts:Date.now(),
+        data:{position:pos,salary:sal,location:loc,startDate:dt,duration:dur},
+        note:'A formal job offer has been issued.'}
+    ]
+  };
+  JOBS.push(job);
+  saveJobs();
+  closeInviteSheet();
+  const inChat = screenActive === 's-chat';
+  if (inChat) {
+    chatJobId = jid;
+    populateJobSelector();
+    const sel = document.getElementById('chat-job-select');
+    if (sel) sel.value = jid;
+    renderChatThread(jid);
+    updateChatHint();
+  } else {
+    renderHome();
+  }
+  toast('✓ Invite sent — '+jid);
+}
+</script>
+</body>
+</html>
